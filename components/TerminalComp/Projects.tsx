@@ -23,6 +23,11 @@ type PublicProject = Project & { starred?: boolean };
  * the same content the DB seeds from, so it's a truthful last resort and the
  * section is never empty.
  */
+/** Look a CMS row up in the canonical array by title (tier / status / award). */
+function byTitle(title: string): Project | undefined {
+  return staticProjects.find((p) => p.name === title);
+}
+
 function readPublicProjects(): PublicProject[] {
   const fromCms: PublicProject[] = getItems("projects").map((item) => ({
     name: item.title,
@@ -31,11 +36,13 @@ function readPublicProjects(): PublicProject[] {
     liveUrl: item.link ?? "#",
     githubUrl: item.githubUrl ?? "#",
     tech: item.tech ?? [],
-    // A CMS row carries no tier/status of its own: `starred` decides featured,
-    // and anything unstarred is "more work". Status falls back to the most
-    // modest honest label rather than claiming a project is live.
-    tier: item.starred ? ("featured" as const) : ("more" as const),
-    status: "Prototype" as const,
+    // cms_entry has no tier/status column. Match the row back to
+    // lib/portfolio-data.ts BY TITLE so archive projects don't show up as
+    // "More work" and everything doesn't read as "Prototype". `starred` is
+    // the fallback for a row the code doesn't know about.
+    tier: byTitle(item.title)?.tier ?? (item.starred ? "more" : "archive"),
+    status: byTitle(item.title)?.status ?? "Prototype",
+    award: byTitle(item.title)?.award,
     starred: item.starred,
   }));
   return fromCms.length > 0 ? fromCms : staticProjects;
