@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { jsonLd } from "@/lib/jsonld";
 import { cache } from "react";
 import { JetBrains_Mono } from "next/font/google";
@@ -40,6 +40,13 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0a0a0a",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://srinivas-rc.is-a.dev"),
@@ -117,9 +124,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
+  // No default canonical: a layout-level canonical is inherited by every
+  // route, so each page claimed the homepage URL as its canonical in addition
+  // to its own. Each page declares its own.
   referrer: "strict-origin-when-cross-origin",
   category: "technology",
   other: {
@@ -154,11 +161,6 @@ export default async function RootLayout({
     >
       <head>
         <meta name="darkreader-lock" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, viewport-fit=cover"
-        />
-        <meta name="theme-color" content="#0a0a0a" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black" />
@@ -166,7 +168,6 @@ export default async function RootLayout({
         <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
         {/* Favicon is declared via the `metadata.icons` object above (SVG). */}
         <link rel="manifest" href="/manifest.json" />
-        <link rel="canonical" href={SITE_URL} />
         <link
           rel="alternate"
           type="text/plain"
