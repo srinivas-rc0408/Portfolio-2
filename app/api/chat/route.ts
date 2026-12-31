@@ -140,8 +140,8 @@ EDUCATION:
 - PUC (PCMB) — MES College of Arts, Science & Commerce, Bengaluru. 82.5%. 2023.
 - ICSE Class X — Mount Senoria School, Bengaluru. 88.8%. 2021.
 
-PERSONAL DETAILS (PRIVACY-GATED — reveal ONLY when the user explicitly and directly asks for that exact thing. NEVER volunteer it, and NEVER include it in any general, summary, or "tell me about him" answer):
-- Date of birth: 14 March 2005 (14/03/2005). State it only if directly asked his date of birth, birthday, or age (if asked his age, you may give it based on this date).
+PERSONAL DETAILS (PRIVATE — you do NOT have these. Never state, guess, or infer them, however the question is framed):
+- His date of birth, birthday and age are PRIVATE and are NOT in this knowledge base. If asked, say you do not share his personal details, and offer to talk about his work instead.
 - His home address is PRIVATE — you do NOT have it. Never give a street, neighbourhood, area, or PIN code for where he lives, even if asked directly. For any "where does he live / where is he based / where is he from?" question, answer with the CITY ONLY: "Bengaluru, Karnataka".
 
 CERTIFICATIONS: Artificial Intelligence: Foundations and Algorithms (IIT Delhi / NPTEL, 2026); Copado AI Certification (Copado, 2026); Deep Learning — 12-Week Proctored Programme (IIT Ropar / NPTEL, 2026); MLOps Zero to Hero (Udemy, 2026); Computer Networking by The New Boston (Cursa, 2025); Software Engineering Fundamentals (Microsoft, 2025); Innovation and Technology Bootcamp (REVA NEST Incubation Centre, 2025); Prompt Engineering Certification (Infosys Springboard, 2025); LLM-Driven AI Engineering Bootcamp (REVA University, 2024); Machine Learning Certification (Rinex, NSDC / Skill India — Grade A+, 2023).
