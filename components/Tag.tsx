@@ -479,15 +479,16 @@ export default function Tag() {
         </p>
       </div>
 
-      {/* Current role — the IIT Ropar internship, highlighted. A prestige
-          signal right under the name; opens the full experience board. */}
-      <div className="mt-3 flex justify-center">
+      {/* Availability — what he wants next. The IIT Ropar internship ended in
+          Nov 2026, so it reads as "Previously" here and the live green dot is
+          gone; it is a finished role, not a current one. Opens the board. */}
+      <div className="mt-3 flex flex-col items-center gap-1.5">
         <motion.button
           type="button"
           onClick={() => execInTerminal("experience")}
           whileTap={{ scale: 0.97 }}
-          aria-label="Current role: AI Engineer Intern at VLED Lab, IIT Ropar — open experience"
-          title="Current role — open experience"
+          aria-label="Open to AI/ML roles, 2027 graduate — open experience"
+          title="Open experience"
           className="group/role inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(var(--accent-rgb),0.45)] bg-[rgba(var(--accent-rgb),0.1)] px-3 py-1.5 font-mono text-[11px] text-[var(--text)] shadow-[0_0_18px_-7px_rgba(var(--accent-rgb),0.7)] transition-all duration-200 hover:border-[rgba(var(--accent-rgb),0.7)] hover:bg-[rgba(var(--accent-rgb),0.16)] active:scale-[0.97]"
         >
           <Briefcase
@@ -496,14 +497,13 @@ export default function Tag() {
             aria-hidden
             className="shrink-0 text-[var(--accent)]"
           />
-          <span className="font-semibold">AI Engineer Intern</span>
+          <span className="font-semibold">Open to AI/ML roles</span>
           <span className="text-[var(--text-secondary)]">·</span>
-          <span>IIT Ropar</span>
-          <span className="relative ml-0.5 flex h-1.5 w-1.5 shrink-0" aria-hidden>
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          </span>
+          <span>2027 graduate</span>
         </motion.button>
+        <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+          Previously: AI Engineer Intern, IIT Ropar
+        </span>
       </div>
 
       {/* Current focus — the live “what I'm building now” signal. Opens the

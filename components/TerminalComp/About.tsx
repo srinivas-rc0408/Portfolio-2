@@ -228,7 +228,7 @@ const About: React.FC = () => {
                       open-source ecosystem
                     </span>{" "}
                     on GitHub — new frameworks, plugins, and developer tooling —
-                    then turning those experiments into production-grade,
+                    then turning those experiments into dependable,
                     AI-powered web applications.
                   </p>
                 </div>

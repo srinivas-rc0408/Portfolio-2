@@ -742,6 +742,220 @@ body.xray-mode [data-xray]::before {
 }
 
 
+/* ===========================================================================
+   Standalone SEO pages (/about, /projects, /skills, /experience, /contact)
+   ---------------------------------------------------------------------------
+   These pages ship semantic HTML with no utility classes, so everything is
+   styled here by element, scoped under .page-shell (see components/PageShell).
+   Keeping the selectors structural means each page's own markup and schema
+   stay untouched, and all five stay visually consistent by construction.
+   =========================================================================== */
+.page-shell {
+  --measure: 70ch;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  /* Clear the fixed status footer on desktop so content never hides behind it. */
+  padding-bottom: var(--status-footer-h, 0px);
+}
+
+/* --- nav ----------------------------------------------------------------- */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  width: min(100% - 2rem, var(--measure));
+  margin: 0 auto;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.page-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.page-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  /* 44px tap target (WCAG 2.5.8) without visually bloating the bar. */
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.page-nav a:hover,
+.page-nav a:focus-visible {
+  color: var(--theme-accent);
+}
+.page-nav a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.page-nav-home {
+  font-weight: 700;
+  color: var(--text) !important;
+  margin-right: auto;
+}
+
+/* --- content ------------------------------------------------------------- */
+.page-main {
+  flex: 1;
+  width: min(100% - 2rem, var(--measure));
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+}
+.page-main > * + * {
+  margin-top: 2rem;
+}
+
+.page-main h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+.page-main h2 {
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 2.5rem 0 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.page-main h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--theme-accent);
+  margin: 1.75rem 0 0.4rem;
+  overflow-wrap: anywhere;
+}
+.page-main p {
+  margin: 0 0 1rem;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.page-main header p,
+.page-main h2 + p,
+.page-main h3 + p {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+.page-main ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+.page-main li {
+  margin-bottom: 0.5rem;
+}
+.page-main li::marker {
+  color: var(--theme-accent);
+}
+.page-main strong {
+  color: var(--text);
+  font-weight: 700;
+}
+.page-main a {
+  color: var(--theme-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.page-main a:hover {
+  text-decoration-thickness: 2px;
+}
+.page-main article,
+.page-main section > div > div {
+  margin-bottom: 1.5rem;
+}
+
+/* Tag / skill lists: the pages emit role="list" + role="listitem" spans.
+   Without this they ran together as "PythonLangGraphOllama". */
+.page-main [role="list"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.page-main [role="listitem"] {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* --- footer -------------------------------------------------------------- */
+.page-foot {
+  width: min(100% - 2rem, var(--measure));
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+.page-foot p {
+  margin: 0;
+}
+
+/* "$ Heading" prompt rows — the pages emit <div><span>$</span><h2>…</h2></div>.
+   h2 is block-level, so the marker stranded itself on its own line. Lay the row
+   out inline and move the section rule onto the wrapper. */
+.page-main div:has(> span + h2) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.page-main div:has(> span + h2) > span {
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+.page-main div:has(> span + h2) > h2 {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+/* The pages' inline SVG icons carry no width/height, so they fell back to the
+   default 300x150 replaced-element box. Pin them to the text size. */
+.page-main svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  color: var(--theme-accent);
+  vertical-align: -0.18em;
+}
+
+/* Every focusable element keeps a visible ring (6.7). */
+.page-shell a:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 @keyframes matrix-fall {
   0% {
     transform: translateY(-100vh);

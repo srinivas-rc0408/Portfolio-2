@@ -16,8 +16,6 @@ interface FocusItem {
   name: string;
   codename?: string;
   status: string;
-  /** 0–100 — how far along the build is. */
-  progress: number;
   tagline: string;
   /** Rich overview paragraphs — rendered as text-zinc-200 prose. */
   overview: React.ReactNode;
@@ -36,41 +34,47 @@ const C: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const FOCUS: FocusItem[] = [
-  /* ──────────────────── 1. Personal AI Assistant ────────────────────────── */
+  /* ──────────── 1. comb-llm / Hornet — the fine-tune and its ablation ───── */
   {
-    name: "Personal AI Assistant",
+    name: "comb-llm, and testing whether it helped",
     codename: "Hornet",
-    status: "In development",
-    progress: 42,
-    tagline: "Autonomous Terminal Orchestration Harness & Custom LLM",
+    status: "Measured",
+    tagline: "I fine-tuned a 3.8B model, then ran an ablation against its base.",
     overview: (
       <>
-        Designed and built an autonomous developer workspace and terminal
-        automation harness to orchestrate complex software engineering workflows
-        natively within a Linux environment. The core objective is a personal AI
-        agent that understands context, manages repos, and writes production code
-        end-to-end.
+        <C>comb-llm</C> turns a plain command into one JSON action for a terminal
+        agent, on a 4&nbsp;GB laptop GPU, offline. I fine-tuned it, and then
+        tested whether the fine-tune was actually what helped. It mostly was not:
+        a JSON schema gave most of the gain, to both models.
       </>
     ),
     highlights: (
       <>
         <p>
-          <strong className="text-zinc-200">Architecture &amp; Design:</strong>{" "}
-          Engineered <C>jcode</C>, a lightweight terminal wrapper that dispatches
-          concurrent sub-agents to manage multi-session git workflows, code
-          generation, and repository management. The system architecture
-          prioritises a bounded Recursive Self-Improvement (RSI) loop, where an
-          automated critic evaluates execution failures and generates corrected
-          training data without manual intervention.
+          <strong className="text-zinc-200">The build:</strong> a QLoRA
+          fine-tune of Microsoft Phi-4-mini (3.8B) with Unsloth on a free Colab
+          T4, on 141 hand-shaped examples; merged, converted to GGUF, quantised
+          to Q4_K_M (about 2.5&nbsp;GB) and served with Ollama. <C>jcode</C>, my
+          executor layer, turns the model&apos;s JSON into real work and records
+          every command, result and correction as training data.
         </p>
         <p>
-          <strong className="text-zinc-200">AI Integration:</strong> Fine-tuned
-          Microsoft&apos;s 3.8-billion parameter phi-4-mini model into a custom
-          logic coordinator (<C>comb-llm</C>) using Unsloth and QLoRA. Optimised
-          the model&apos;s vocabulary and tokenisation (specifically managing{" "}
-          <C>&lt;｜PAD▁TOKEN｜&gt;</C> integration) to ensure raw, perfectly
-          structured JSON output for tool orchestration while enforcing strict
-          confirmation gates for destructive terminal operations.
+          <strong className="text-zinc-200">The result:</strong> across 41
+          prompts at temperature 0, the fine-tune picked the right action 30/41
+          on the prompt alone against 26/41 for the base model — but with a JSON
+          schema switched on, the two were level (37/41 against 36/41; 3 prompts
+          better, 2 worse, p&nbsp;=&nbsp;1.0). The schema itself was the clear
+          win for both (base +10, none lost, p&nbsp;=&nbsp;0.002). Without a
+          schema the fine-tune did teach the format: 37/41 clean JSON replies
+          against 0/41 for the base.
+        </p>
+        <p>
+          <strong className="text-zinc-200">Limits:</strong> 21 of the 41 prompts
+          had also been used while tuning the prompt and schema, so only 20 were
+          fresh. &ldquo;Right action&rdquo; does not check the whole plan. My
+          recommended next step is the simpler setup — base model + schema + a
+          200-character cap + a rule-based safety gate — which I have not
+          switched to yet.
         </p>
       </>
     ),
@@ -78,42 +82,79 @@ const FOCUS: FocusItem[] = [
       "Python",
       "Unsloth",
       "QLoRA",
-      "phi-4-mini",
+      "Phi-4-mini",
+      "Ollama",
+      "GGUF",
       "Linux",
-      "Git",
-      "JSON Tooling",
     ],
     stage:
-      "RSI loop functional; comb-llm fine-tune converging. Next: multi-repo orchestration stress test.",
+      "Ablation published. No retraining until the training data has correct multi-agent plans.",
   },
 
-  /* ─────────────────── 3. Building an AI Browser ───────────────────────── */
+  /* ─────────── 2. Codebase migration agent — B.Tech major project ───────── */
   {
-    name: "AI Browser",
-    codename: "Project Glass",
-    status: "Early build",
-    progress: 10,
-    tagline: "Building a browser — with every exception feature I've wanted.",
+    name: "Codebase Migration Agent",
+    status: "In development",
+    tagline: "An agent that upgrades a codebase across a breaking API change.",
     overview: (
       <>
-        A from-scratch browser project loaded with the features other browsers
-        leave out. Designed with native AI integration at the core — not bolted
-        on as an afterthought. The vision is a browsing environment that
-        understands context, automates repetitive workflows, and respects
-        privacy by default.
+        My B.Tech major project at the Center for AI and ML, REVA University,
+        built as a team. A LangGraph state machine maps a Python codebase, plans
+        the edit order from a dependency graph, rewrites calls with{" "}
+        <C>libcst</C>, runs the tests in a network-free Docker sandbox, and
+        repairs its own mistakes before reporting a GREEN, YELLOW or RED verdict.
       </>
     ),
     highlights: (
       <>
         <p>
-          <strong className="text-zinc-200">Design Philosophy:</strong> Every
-          decision starts from &ldquo;what would the ideal browser do?&rdquo;
-          rather than cloning existing implementations. Custom rendering
-          pipeline, native AI sidebar, and a keyboard-first UX for power users.
+          <strong className="text-zinc-200">Where it stands:</strong> 5 of 5
+          benchmark tasks finish green; with the repair loop switched off, 3 of
+          the 5 fail. 39 of 39 edge cases give the expected verdict. On the same
+          tasks Ruff finds 100% of the affected calls and fixes none.
+        </p>
+        <p>
+          <strong className="text-zinc-200">Limits:</strong> five small tasks and
+          one migration so far. The 5/5 figure uses the deterministic corrector,
+          not an LLM. The paper is a complete draft and has not been submitted.
         </p>
       </>
     ),
-    stage: "Architecture phase. Deliberately quiet for now — stay tuned.",
+    stack: ["Python", "LangGraph", "libcst", "networkx", "Docker", "pytest"],
+    stage: "Writing up the paper and extending the Tier-B test corpus.",
+  },
+
+  /* ─────────────────── 3. niri voice agent ──────────────────────────────── */
+  {
+    name: "niri voice agent",
+    status: "In development",
+    tagline: "Control a Linux desktop by voice, fully offline.",
+    overview: (
+      <>
+        Press a key, say what you want, and it happens on your own desktop.
+        Speech, reasoning and screen reading all run locally — nothing leaves the
+        machine.
+      </>
+    ),
+    highlights: (
+      <>
+        <p>
+          <strong className="text-zinc-200">How it works:</strong> 120 of 136
+          everyday requests are handled by plain rules with no model involved;
+          the rest go to a local model that may only choose one action from a
+          fixed list. The parts that listen, think and read the screen are
+          confined by the Linux kernel (Landlock) — they cannot open documents,
+          and the only address they can reach is the local model.
+        </p>
+        <p>
+          <strong className="text-zinc-200">Limits:</strong> niri 26.04 only,
+          tested on one laptop, English only. The pressing and clicking is done
+          by a separate project, <C>niri-computer-use</C>.
+        </p>
+      </>
+    ),
+    stack: ["Python", "Ollama", "sherpa-onnx", "RapidOCR", "GTK 3", "Landlock"],
+    stage: "Widening rule coverage beyond the current 120 of 136 requests.",
   },
 ];
 
@@ -173,28 +214,9 @@ const Focus: React.FC = () => (
             </p>
           </div>
 
-          {/* build progress */}
-          <div>
-            <div className="mb-1 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-gray-400">
-              <span>build progress</span>
-              <span className="text-gray-400">{item.progress}%</span>
-            </div>
-            <div
-              className="h-1 w-full overflow-hidden rounded-full bg-white/10"
-              role="progressbar"
-              aria-valuenow={item.progress}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label={`${item.name} build progress`}
-            >
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${item.progress}%` }}
-                transition={{ delay: 0.25 + i * 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full rounded-full bg-[var(--theme-accent)]"
-              />
-            </div>
-          </div>
+          {/* No "build progress" bar: a percentage complete on open-ended
+              research work was a number with no source behind it. Each item
+              carries a status and a `stage` line instead, which are real. */}
 
           {/* Overview — zinc-200 prose */}
           <div className="text-sm leading-relaxed text-zinc-200">

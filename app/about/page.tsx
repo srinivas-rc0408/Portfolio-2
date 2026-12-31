@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import BackToHome from "@/components/BackToHome";
+import PageShell from "@/components/PageShell";
 import { jsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE, OG_IMAGE_URL } from "@/lib/seo-config";
 import { CONTACT_EMAIL } from "@/lib/portfolio-data";
@@ -221,7 +221,7 @@ const breadcrumbStructuredData = {
 export default function About() {
   return (
     <>
-      <BackToHome />
+      <PageShell current="/about">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -242,7 +242,7 @@ export default function About() {
 
       <div lang="en">
         {/* Main content */}
-        <main>
+        <div>
           {/* Header */}
           <header>
             <h1 itemProp="name">About Me</h1>
@@ -392,8 +392,9 @@ export default function About() {
               </div>
             </footer>
           </div>
-        </main>
+        </div>
       </div>
+      </PageShell>
     </>
   );
 }

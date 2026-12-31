@@ -50,7 +50,7 @@ export const projects: Project[] = [
   {
     name: "AquaSentinel — Underwater Inspection Robot Platform",
     description:
-      "A full-stack mission-control platform for an autonomous underwater inspection robot. Operators plan a waypoint coverage route on an interactive map (with live distance and thruster-time estimates), watch real-time sensor telemetry (pH, temperature, turbidity, depth, battery) and the mission camera, and let an AI image-analysis pipeline flag structural defects — cracks, corrosion, algae, leakage — with confidence scores. Rounded out by a per-component robot-health monitor, auto/manual mission controls (start / pause / return-home / capture), a detection gallery with mission history, and a one-click PDF mission report — all in a dark, real-time command center. Backed by a 13-document engineering suite (PRD, API contract, database schema, 40+ tickets, security spec, CI workflow), which also corrected a physics error in the legacy specs: GPS does not work underwater.",
+      "The web control room for a student team's underwater inspection robot. I built the web software; the team at RRCE (RajaRajeswari College of Engineering), Bengaluru designed and built the robot, and won first prize with it at INNOVEX 2026, RRCE's project exhibition, on 3 November 2026. The dashboard links to an ESP32-CAM for a connection test, a live video proxy and snapshots, and the proxy accepts only private network addresses so it cannot be used to reach other servers. Gemini 2.5 Flash inspects captured images for cracks, corrosion, algae and leaks and suggests a fix in English and Kannada. Also a map route planner, mission controls, an interactive 3D model of the robot, saved inspection history and PDF reports. In the public demo, sensor readings are simulated, and Gemini does the detection — it is not a custom-trained model.",
     imageUrl: "/images/projects/aquasentinel.jpg",
     liveUrl: "https://aqua-wheat.vercel.app",
     githubUrl: "https://github.com/srinivas-rc0408/aquasentinel",
@@ -160,7 +160,7 @@ export const projects: Project[] = [
   {
     name: "Flappy Duck — AI Mode",
     description:
-      "A production-grade 2D game engine with an autonomous PID-controlled AI autopilot, 7 characters with unique physics profiles, procedural weather and dynamic biomes, and oscillating obstacles across 5 difficulty phases — zero external dependencies, pure ES6.",
+      "A 2D game engine with an autonomous PID-controlled AI autopilot, 7 characters with unique physics profiles, procedural weather and dynamic biomes, and oscillating obstacles across 5 difficulty phases — zero external dependencies, pure ES6.",
     imageUrl: "/images/projects/flappy-duck.png",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/Flappy-Duck--AI-mode",

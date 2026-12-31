@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import BackToHome from "@/components/BackToHome";
+import PageShell from "@/components/PageShell";
 import { jsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME, OG_IMAGE_URL } from "@/lib/seo-config";
 
@@ -121,7 +121,7 @@ export default function Experience() {
 
   return (
     <>
-      <BackToHome />
+      <PageShell current="/experience">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(personSchema) }}
@@ -143,42 +143,67 @@ export default function Experience() {
               Experience
             </h1>
             <p>
-              AI Engineer Intern at IIT Ropar&apos;s VLED Lab, plus independent
-              project work as an AI / ML Engineer — building agentic AI systems
-              and machine learning web applications. Open to AI/ML and SDE
-              internships and 2027 roles.
+              Previously an AI Engineer Intern at IIT Ropar&apos;s VLED Lab, plus
+              independent project work as an AI/ML Engineer — building agentic AI
+              systems and machine learning web applications. Open to AI/ML and
+              SDE internships and 2027 roles.
             </p>
           </header>
 
           <div>
-            {/* AI Engineer Intern — VLED Lab, IIT Ropar (current role) */}
+            {/* AI Engineer Intern — VLED Lab, IIT Ropar (past role) */}
             <article aria-labelledby="iit-ropar-heading">
               <header>
                 <h2 id="iit-ropar-heading">AI Engineer Intern</h2>
                 <p>
                   <strong>
                     VLED Lab (Vicharanashala Lab for Education Design), IIT Ropar
-                    · Aug 2026 – Oct 2026
+                    · Aug 2026 – Nov 2026
                   </strong>{" "}
                   · Remote · Project: Ajrasakha
                 </p>
               </header>
               <ul itemProp="description">
                 <li>
-                  <strong>Contributing to Ajrasakha</strong> — an open-source
-                  assistant that answers farmers&apos; questions in their local
-                  languages.
+                  <strong>Worked on Ajrasakha</strong> — an open-source assistant
+                  that answers farmers&apos; questions in their own language. The
+                  project answers in three steps: expert-verified answers first,
+                  then its Package of Practices database, and a local LLM only as
+                  a fallback.
                 </li>
                 <li>
-                  <strong>3-tier retrieval pipeline</strong> — serving
-                  expert-verified answers first, then the Package of Practices
-                  database, and calling local LLMs (DeepSeek-R1, Qwen3) through
-                  Ollama only as a fallback.
+                  <strong>Traced an expert-queue bug</strong> — three of the four
+                  main expert screens showed &ldquo;No questions&rdquo; when the
+                  server had actually failed, so experts would think their queue
+                  was empty. Documented the cause, a fix in four files and a test
+                  plan (
+                  <a
+                    href="https://github.com/vicharanashala/ajrasakha/issues/1544"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    issue #1544 on GitHub
+                  </a>
+                  ).
                 </li>
                 <li>
-                  <strong>Selected competitively</strong> — committing code to a
-                  live public repository after selection through a competitive
-                  evaluation.
+                  <strong>Audited motion accessibility</strong> — 434 animation
+                  uses across 165 files ignored the system&apos;s &ldquo;reduce
+                  motion&rdquo; setting. Proposed a small global fix that keeps
+                  loading spinners working (
+                  <a
+                    href="https://github.com/vicharanashala/ajrasakha/issues/1545"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    issue #1545 on GitHub
+                  </a>
+                  ).
+                </li>
+                <li>
+                  <strong>Selected through a competitive evaluation.</strong> Both
+                  items above are documented proposals and were still open when
+                  last checked; no code of mine has been merged there.
                 </li>
               </ul>
             </article>
@@ -300,6 +325,7 @@ export default function Experience() {
           </div>
         </div>
       </section>
+      </PageShell>
     </>
   );
 }

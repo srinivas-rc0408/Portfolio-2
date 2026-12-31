@@ -158,7 +158,7 @@ const CHIP_POOL = [
   "Walk me through ArchAgent",
   "What's he building right now?",
   "How deep is his LLM & agentic AI work?",
-  "Show me his production-ready projects",
+  "What did his fine-tuning experiment show?",
   "What's his strongest engineering skill?",
   "Is he ready for a full-time AI/ML role?",
   "What's his MLOps & deployment experience?",
