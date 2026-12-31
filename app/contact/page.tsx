@@ -11,9 +11,9 @@ import {
 // Enhanced SEO Metadata
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Contact | Get in Touch with an AI / ML Engineer",
+  title: "Contact | Get in Touch with an AI/ML Engineer",
   description:
-    "Connect with Srinivas RC for collaboration opportunities, project inquiries, and technical discussions. AI / ML Engineer based in Bengaluru, Karnataka, India. Available for development projects, API development, and machine learning collaborations. Response time less than 24 hours.",
+    "Connect with Srinivas R C for collaboration opportunities, project inquiries, and technical discussions. AI/ML Engineer based in Bengaluru, Karnataka, India. Available for development projects, API development, and machine learning collaborations.",
   keywords: [
     "Contact Software Developer",
     "Hire Software Developer",
@@ -32,32 +32,32 @@ export const metadata: Metadata = {
     "Machine Learning Developer Contact",
     "Developer Portfolio Contact",
   ],
-  authors: [{ name: "Srinivas RC", url: SITE_URL }],
-  creator: "Srinivas RC",
-  publisher: "Srinivas RC",
+  authors: [{ name: "Srinivas R C", url: SITE_URL }],
+  creator: "Srinivas R C",
+  publisher: "Srinivas R C",
   openGraph: {
-    title: "Contact | Get in Touch with an AI / ML Engineer",
+    title: "Contact | Get in Touch with an AI/ML Engineer",
     description:
-      "Connect with Srinivas RC for collaboration opportunities. Available for full-stack development, API development, and machine learning projects. Based in Bengaluru, Karnataka, India.",
+      "Connect with Srinivas R C for collaboration opportunities. Available for full-stack development, API development, and machine learning projects. Based in Bengaluru, Karnataka, India.",
     type: "website",
     url: `${SITE_URL}/contact`,
-    siteName: "Srinivas RC — AI / ML Engineer",
+    siteName: "Srinivas R C — AI/ML Engineer",
     locale: "en_IN",
     images: [
       {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Srinivas RC — Contact",
+        alt: "Srinivas R C — Contact",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-        title: "Contact | Get in Touch with an AI / ML Engineer",
+        title: "Contact | Get in Touch with an AI/ML Engineer",
     description:
-      "Connect with Srinivas RC for project collaborations and development opportunities. Available for hire.",
+      "Connect with Srinivas R C for project collaborations and development opportunities. Available for hire.",
     images: [OG_IMAGE_URL],
   },
   robots: {
@@ -163,24 +163,6 @@ const TwitterIcon = () => (
   </svg>
 );
 
-const InstagramIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-  </svg>
-);
 
 const LinkedinIcon = () => (
   <svg
@@ -255,31 +237,12 @@ const ResumeIcon = () => (
   </svg>
 );
 
-const SteamIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <circle cx="15.5" cy="8.5" r="2.5" />
-    <circle cx="8.5" cy="15" r="2" />
-    <path d="m13.7 10.5-4 3.2" />
-  </svg>
-);
 
 // Enhanced JSON-LD Structured Data
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Srinivas RC",
+  name: "Srinivas R C",
   url: SITE_URL,
   image: OG_IMAGE_URL,
   email: CONTACT_EMAIL,
@@ -292,9 +255,9 @@ const structuredData = {
   sameAs: [
     "https://github.com/srinivas-rc0408",
   ],
-  jobTitle: "AI / ML Engineer",
+  jobTitle: "AI/ML Engineer",
   description:
-    "AI / ML Engineer from Bengaluru, India building web applications powered by LLMs and agentic systems. Open to internships and placements.",
+    "AI/ML Engineer from Bengaluru, India building web applications powered by LLMs and agentic systems. Open to internships and placements.",
   availability: "Available for hire",
   workLocation: {
     "@type": "Place",
@@ -340,12 +303,9 @@ export default function Contact() {
   const socialIcons: Record<string, () => React.ReactNode> = {
     YouTube: YoutubeIcon,
     "Twitter / X": TwitterIcon,
-    Instagram: InstagramIcon,
-    "Instagram (Personal)": InstagramIcon,
     LinkedIn: LinkedinIcon,
     GitHub: GithubIcon,
     LeetCode: LeetcodeIcon,
-    Steam: SteamIcon,
   };
 
   // Skip any link without a matching icon so we never render <undefined />.
@@ -501,7 +461,6 @@ export default function Contact() {
                 <div>
                   <span>✓ Available for collaboration</span>
                   <span>|</span>
-                  <span>Response time: &lt;24hrs</span>
                 </div>
                 <div>
                   <span>Online</span>

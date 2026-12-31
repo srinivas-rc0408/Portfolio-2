@@ -19,9 +19,9 @@ const RESOLVED_SITE_URL =
   "http://localhost:3000";
 
 export const SITE_URL = RESOLVED_SITE_URL.replace(/\/+$/, "");
-export const SITE_NAME = "Srinivas RC";
+export const SITE_NAME = "Srinivas R C";
 // One identity, used everywhere (hero, title, resume all say the same thing).
-export const SITE_TAGLINE = "AI / ML Engineer";
+export const SITE_TAGLINE = "AI/ML Engineer";
 export const AUTHOR_URL = SITE_URL;
 export const TWITTER_HANDLE = "";
 /**

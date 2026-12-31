@@ -60,8 +60,8 @@ export const DEFAULT_SUMMARY =
   "AI/ML engineering student (B.Tech, REVA University, 2027), previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026). I build LLM systems that run offline on small hardware: LangGraph agents, hybrid RAG, and local models through Ollama. Recent work includes AEGIS, an air-gapped agentic workbench built for Smart India Hackathon 2026, and an autonomous codebase-migration agent for my major project. Open to AI/ML and SDE internships and 2027 roles.";
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  displayName: "Srinivas RC",
-  title: "AI / ML Engineer",
+  displayName: "Srinivas R C",
+  title: "AI/ML Engineer",
   profileImage: null,
   themeAccent: "#ffffff",
   summary: DEFAULT_SUMMARY,

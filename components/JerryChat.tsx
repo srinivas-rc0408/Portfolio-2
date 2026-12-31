@@ -144,7 +144,7 @@ interface JerryChatProps {
 }
 
 const INTRO =
-  "Hi! I am Jerry, Srinivas RC's personal AI assistant. How can I help you explore his portfolio today?";
+  "Hi! I am Jerry, Srinivas R C's personal AI assistant. How can I help you explore his portfolio today?";
 
 // Three standout questions are always shown — a strong opener, the flagship
 // "Why choose…", and his current IIT Ropar internship (a prestige signal) — then

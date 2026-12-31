@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // Enhanced SEO Metadata
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Projects | AI / ML Engineer Portfolio",
+  title: "Projects | AI/ML Engineer Portfolio",
   description:
     "Projects by Srinivas R C: a codebase migration agent that upgrades Python code across a breaking API change and repairs its own mistakes; comb-llm, a 3.8B fine-tune tested against its own base model; AEGIS, an offline assistant for refinery safety documents; AquaSentinel, the control room for a prize-winning student robot; JobHunter, a job agent that cites its sources; and a fully offline Linux voice agent.",
   keywords: [
@@ -34,32 +34,32 @@ export const metadata: Metadata = {
     "Open Source Projects",
     "GitHub Portfolio",
   ],
-  authors: [{ name: "Srinivas RC", url: SITE_URL }],
-  creator: "Srinivas RC",
-  publisher: "Srinivas RC",
+  authors: [{ name: "Srinivas R C", url: SITE_URL }],
+  creator: "Srinivas R C",
+  publisher: "Srinivas R C",
   openGraph: {
-    title: "Projects | AI / ML Engineer Portfolio",
+    title: "Projects | AI/ML Engineer Portfolio",
     description:
-      "Portfolio showcasing web applications, AI projects, and machine learning implementations by Srinivas RC. Built with TypeScript, Python, and modern web technologies. All projects open-source on GitHub.",
+      "Portfolio showcasing web applications, AI projects, and machine learning implementations by Srinivas R C. Built with TypeScript, Python, and modern web technologies. All projects open-source on GitHub.",
     type: "website",
     url: `${SITE_URL}/projects`,
-    siteName: "Srinivas RC — AI / ML Engineer",
+    siteName: "Srinivas R C — AI/ML Engineer",
     locale: "en_IN",
     images: [
       {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Srinivas RC — AI / ML Engineer Projects",
+        alt: "Srinivas R C — AI/ML Engineer Projects",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-        title: "Projects | AI / ML Engineer Portfolio",
+        title: "Projects | AI/ML Engineer Portfolio",
     description:
-      "Agentic AI systems and machine learning web applications by an AI / ML Engineer.",
+      "Agentic AI systems and machine learning web applications by an AI/ML Engineer.",
     images: [OG_IMAGE_URL],
   },
   robots: {
@@ -363,10 +363,10 @@ export default async function Projects() {
     "@type": "ItemList",
     name: "Software Development Projects Portfolio",
     description:
-      "Portfolio of web applications, AI, and machine learning projects by Srinivas RC",
+      "Portfolio of web applications, AI, and machine learning projects by Srinivas R C",
     author: {
       "@type": "Person",
-      name: "Srinivas RC",
+      name: "Srinivas R C",
       url: SITE_URL,
     },
     itemListElement: projectsData.map((project, index) => ({
@@ -388,7 +388,7 @@ export default async function Projects() {
         programmingLanguage: project.tech,
         creator: {
           "@type": "Person",
-          name: "Srinivas RC",
+          name: "Srinivas R C",
         },
       },
     })),

@@ -295,7 +295,7 @@ const HELP_GROUPS: HelpGroup[] = [
 
 
 const WELCOME_LINES: string[] = [
-  "Hi, I'm Srinivas RC, an AI / ML Engineer.",
+  "Hi, I'm Srinivas R C, an AI/ML Engineer.",
   "Welcome to my interactive portfolio terminal!",
   "Type 'help' or 'ls' for commands. Use 'cd <name>' to open sections (e.g. cd about, cd projects, cd education).",
 ];

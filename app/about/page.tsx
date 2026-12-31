@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "AI/ML engineering student (B.Tech, REVA University, 2027), previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026). Builds offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama — and daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
   keywords: [
     "AI Engineer",
-    "AI / ML Engineer",
+    "AI/ML Engineer",
     "AI Engineer Bengaluru",
     "AI Engineer India",
     "Machine Learning",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About Me | ${SITE_TAGLINE}`,
     description:
-      "AI / ML Engineer building web applications powered by LLMs and agentic systems. Pursuing B.Tech in AI & ML at REVA University, Bengaluru.",
+      "AI/ML Engineer building web applications powered by LLMs and agentic systems. Pursuing B.Tech in AI & ML at REVA University, Bengaluru.",
     type: "profile",
     url: `${SITE_URL}/about`,
     siteName: `${SITE_NAME} - Developer Portfolio`,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `About Me | ${SITE_TAGLINE}`,
     description:
-      "AI / ML Engineer building LLM-powered web applications and agentic systems. Pursuing B.Tech in AI & ML at REVA University.",
+      "AI/ML Engineer building LLM-powered web applications and agentic systems. Pursuing B.Tech in AI & ML at REVA University.",
     images: [OG_IMAGE_URL],
   },
   robots: {
@@ -127,7 +127,7 @@ const structuredData = {
   mainEntityOfPage: `${SITE_URL}/about`,
   image: OG_IMAGE_URL,
   email: `mailto:${CONTACT_EMAIL}`,
-  jobTitle: "AI / ML Engineer",
+  jobTitle: "AI/ML Engineer",
   description:
     "AI/ML engineer, previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), building offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama. Daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
   address: {
@@ -182,7 +182,7 @@ const aboutPageStructuredData = {
   "@id": `${SITE_URL}/about#aboutpage`,
   url: `${SITE_URL}/about`,
   name: `About ${SITE_NAME}`,
-  description: `About ${SITE_NAME} — AI / ML Engineer building web applications powered by LLMs and agentic systems, and optimizing Linux (CachyOS).`,
+  description: `About ${SITE_NAME} — AI/ML Engineer building web applications powered by LLMs and agentic systems, and optimizing Linux (CachyOS).`,
   inLanguage: "en-IN",
   mainEntity: { "@id": `${SITE_URL}/#person` },
   author: { "@id": `${SITE_URL}/#person` },
@@ -258,7 +258,7 @@ export default function About() {
                 <span itemProp="name">{SITE_NAME}</span>
               </a>
               {" · "}
-              <span itemProp="jobTitle">AI / ML Engineer</span>
+              <span itemProp="jobTitle">AI/ML Engineer</span>
               {" · "}
               <a href={`mailto:${CONTACT_EMAIL}`} rel="me">
                 {CONTACT_EMAIL}
@@ -276,10 +276,9 @@ export default function About() {
 
               <div>
                 <p>
-                  I am a B.Tech Artificial Intelligence &amp; Machine Learning
-                  undergraduate and an{" "}
-                  previously an <strong>AI Engineer Intern at IIT Ropar&apos;s VLED Lab</strong> (Aug&nbsp;–&nbsp;Nov 2026).
-                  I build offline-first systems powered by{" "}
+                  I am a B.Tech AI and ML undergraduate. I was an{" "}
+                  <strong>AI Engineer Intern at IIT Ropar&apos;s VLED Lab</strong>{" "}
+                  (Aug 2026 – Nov 2026). I build offline-first systems powered by{" "}
                   <strong>Large Language Models (LLMs)</strong> and{" "}
                   <strong>agentic workflows</strong> — LangGraph agents, hybrid
                   RAG, and local models through Ollama. I daily-drive Arch Linux
@@ -388,6 +387,7 @@ export default function About() {
             <footer>
               <div>
                 <span>Status: Ready for new challenges</span>
+                <span aria-hidden="true"> · </span>
                 <span>Online</span>
               </div>
             </footer>

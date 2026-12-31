@@ -31,12 +31,12 @@ import { openDoc } from "@/components/DocViewer";
 import { socialIcons } from "@/components/ui/SocialIcons";
 import { showToast } from "@/components/Toast";
 
-/** Direct download with a branded filename ("Srinivas RC's Resume.pdf"). */
+/** Direct download with a branded filename ("Srinivas R C's Resume.pdf"). */
 function downloadDoc(url: string, label: string): void {
   track("document_downloaded", { document: label });
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Srinivas RC's ${label}.pdf`;
+  a.download = `Srinivas R C's ${label}.pdf`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -73,12 +73,12 @@ const BrandMark: React.FC = () => (
       <span className="text-[var(--theme-accent)]">.</span>RC
     </span>
 
-    {/* Tooltip: Srinivas RC's Portfolio */}
+    {/* Tooltip: Srinivas R C's Portfolio */}
     <span
       role="tooltip"
       className="pointer-events-none absolute left-0 top-full z-30 mt-2 w-max translate-y-1 rounded-md border border-[var(--border)] bg-black/85 px-3 py-1.5 font-mono text-xs text-[var(--text)] opacity-0 backdrop-blur-md transition-all duration-150 ease-out group-hover/logo:translate-y-0 group-hover/logo:opacity-100"
     >
-      Srinivas RC&apos;s Portfolio
+      Srinivas R C&apos;s Portfolio
     </span>
   </div>
 );

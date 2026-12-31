@@ -259,7 +259,7 @@ body:not(:has(.app-shell)) {
   }
 }
 
-/* === Boot sequence: ch-precise typing for "Compiling Profile: Srinivas RC..." (33 chars) === */
+/* === Boot sequence: ch-precise typing for "Compiling Profile: Srinivas R C..." (34 chars) === */
 @keyframes blinkCursor {
   0%, 100% { border-right-color: var(--boot-accent, var(--accent)); }
   50% { border-right-color: transparent; }
@@ -267,7 +267,7 @@ body:not(:has(.app-shell)) {
 
 @keyframes typeText {
   from { width: 0; }
-  to { width: 33ch; }
+  to { width: 34ch; }
 }
 
 /* Failsafe: if JS never hydrates (chunk load failure, blocked script), the
@@ -1033,6 +1033,27 @@ body.xray-mode [data-xray]::before {
 .page-main td:last-child {
   white-space: nowrap;
   padding-right: 0;
+}
+
+/* /skills and /contact emit <Icon/> followed by its label as siblings. The
+   SVG is a block-level replaced element, so each icon sat on its own line
+   above its word. Put every icon inline with the text it labels. */
+.page-main h3:has(svg),
+.page-main h2:has(svg),
+.page-main p:has(> svg),
+.page-main li:has(> svg),
+.page-main a:has(svg),
+.page-main div:has(> svg + span),
+.page-main span:has(> svg + span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+/* Headings keep their block layout; only the icon goes inline. */
+.page-main h2:has(svg),
+.page-main h3:has(svg) {
+  display: flex;
 }
 
 /* Every focusable element keeps a visible ring (6.7). */

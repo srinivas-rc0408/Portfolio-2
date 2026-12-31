@@ -42,7 +42,7 @@ const HEAVY_DECLINE =
 
 // Shown when the input is empty (direct API hit — the terminal greets locally).
 const EMPTY_PROMPT =
-  "I am Jerry, Srinivas RC's personal AI assistant! Ask me about his skills, projects, or experience.";
+  "I am Jerry, Srinivas R C's personal AI assistant! Ask me about his skills, projects, or experience.";
 
 // The flagship question gets one exact, pre-approved answer — served instantly
 // (no LLM round-trip) and also pinned in the system prompt for paraphrases.

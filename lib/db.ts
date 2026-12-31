@@ -126,8 +126,8 @@ async function init(): Promise<void> {
     )`,
     sql`CREATE TABLE IF NOT EXISTS site_setting (
       id INT PRIMARY KEY,
-      display_name TEXT NOT NULL DEFAULT 'Srinivas RC',
-      title TEXT NOT NULL DEFAULT 'AI / ML Engineer',
+      display_name TEXT NOT NULL DEFAULT 'Srinivas R C',
+      title TEXT NOT NULL DEFAULT 'AI/ML Engineer',
       theme_accent TEXT NOT NULL DEFAULT '#ffffff',
       profile_image TEXT,
       summary TEXT,
@@ -185,13 +185,13 @@ async function seed(): Promise<void> {
     });
 
   push("resume", {
-    title: "Srinivas RC — Resume (PDF)",
+    title: "Srinivas R C — Resume (PDF)",
     description: "AI/ML Engineer resume: skills, projects, certifications, education.",
     link: "/srinivas-rc-resume.pdf",
     date: "2026",
   });
   push("cv", {
-    title: "Srinivas RC — CV (PDF)",
+    title: "Srinivas R C — CV (PDF)",
     description: "Full CV, same document as the resume.",
     link: "/srinivas-rc-resume.pdf",
     date: "2026",

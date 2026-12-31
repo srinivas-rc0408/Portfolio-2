@@ -12,9 +12,9 @@ import {
 // Enhanced SEO Metadata
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Skills & Tech Stack | AI / ML Engineer",
+  title: "Skills & Tech Stack | AI/ML Engineer",
   description:
-    "Technical skills of Srinivas RC: Python, Machine Learning, Large Language Models (LLMs), Agentic Frameworks (LangGraph), Prompt Engineering, and Linux Administration. AI / ML Engineer from Bengaluru, India.",
+    "Technical skills of Srinivas R C: Python, Machine Learning, Large Language Models (LLMs), Agentic Frameworks (LangGraph), Prompt Engineering, and Linux Administration. AI/ML Engineer from Bengaluru, India.",
   keywords: [
     "AI Engineering Skills",
     "JavaScript Developer",
@@ -37,30 +37,30 @@ export const metadata: Metadata = {
     "AI ML Developer",
     "Machine Learning Skills",
   ],
-  authors: [{ name: "Srinivas RC", url: SITE_URL }],
-  creator: "Srinivas RC",
-  publisher: "Srinivas RC",
+  authors: [{ name: "Srinivas R C", url: SITE_URL }],
+  creator: "Srinivas R C",
+  publisher: "Srinivas R C",
   openGraph: {
-    title: "Skills & Tech Stack | AI / ML Engineer",
+    title: "Skills & Tech Stack | AI/ML Engineer",
     description:
-      "Python, Machine Learning, LLMs, agentic frameworks (LangGraph), prompt engineering, and Linux administration. AI / ML Engineer from Bengaluru, India.",
+      "Python, Machine Learning, LLMs, agentic frameworks (LangGraph), prompt engineering, and Linux administration. AI/ML Engineer from Bengaluru, India.",
     type: "website",
     url: `${SITE_URL}/skills`,
-    siteName: "Srinivas RC - Developer Portfolio",
+    siteName: "Srinivas R C - Developer Portfolio",
     locale: "en_IN",
     images: [
       {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Srinivas RC - Skills & Tech Stack",
+        alt: "Srinivas R C - Skills & Tech Stack",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-        title: "Skills & Tech Stack | AI / ML Engineer",
+        title: "Skills & Tech Stack | AI/ML Engineer",
     description:
       "Python, machine learning, LLMs, agentic systems, and Linux. Comprehensive technical skills portfolio.",
     images: [OG_IMAGE_URL],
@@ -153,7 +153,7 @@ const TerminalIcon = () => (
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Srinivas RC",
+  name: "Srinivas R C",
   url: SITE_URL,
   image: OG_IMAGE_URL,
   knowsAbout: [
@@ -163,7 +163,7 @@ const structuredData = {
     ...skillsData.tools,
     ...skillsData.linux,
   ],
-  jobTitle: "AI / ML Engineer",
+  jobTitle: "AI/ML Engineer",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bengaluru",
