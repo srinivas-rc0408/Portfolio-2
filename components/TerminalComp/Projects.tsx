@@ -141,6 +141,27 @@ const ChevronRightIcon: React.FC = () => (
 );
 
 // --- The Main Projects Component ---
+/**
+ * Short file-name slug for a project card — the first word or two of the
+ * title, not the whole thing. "AEGIS — Air-Gapped Agentic AI Workbench"
+ * rendered as "aegis---air-gapped-agentic-ai-workbench", which overflowed the
+ * card on a 360px screen.
+ */
+function projectSlug(name: string): string {
+  return (
+    name
+      .split(/[\u2014\u2013:(]/)[0]
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .split("-")
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("-") || "project"
+  );
+}
+
 const Projects: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -341,7 +362,7 @@ const Projects: React.FC = () => {
                   <WindowDots size="h-2 w-2 sm:h-3 sm:w-3" gap="gap-1 sm:gap-2" />
                   <div className="flex-1 text-center overflow-hidden">
                     <span className="text-white/70 text-xs font-mono block truncate">
-                      {project.name.toLowerCase().replace(/\s+/g, "-")}
+                      {projectSlug(project.name)}
                     </span>
                   </div>
                 </header>
