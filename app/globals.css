@@ -1180,6 +1180,11 @@ body.xray-mode [data-xray]::before {
   min-width: 38rem;
   border-collapse: collapse;
 }
+/* The /projects table rule carries the data-page attribute and therefore
+   outranked the plain .case-study selector — the case study lives under the
+   same data-page, so it needs the prefix too or its padding is overridden. */
+.page-shell[data-page="/projects"] .case-study .cs-scroll th,
+.page-shell[data-page="/projects"] .case-study .cs-scroll td,
 .case-study .cs-scroll th,
 .case-study .cs-scroll td {
   /* explicit left padding: the /projects table rule sets padding-left:0 and
@@ -1190,6 +1195,7 @@ body.xray-mode [data-xray]::before {
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
+".page-shell[data-page="/projects"] .case-study .cs-scroll th[scope="row"],
 .case-study .cs-scroll th[scope="row"] {
   white-space: normal;
   min-width: 15rem;
