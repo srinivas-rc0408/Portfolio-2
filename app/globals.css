@@ -949,6 +949,92 @@ body.xray-mode [data-xray]::before {
   vertical-align: -0.18em;
 }
 
+/* --- /projects: card grid, link row, archive table ----------------------- */
+
+/* The page was one very long column. Two columns from 860px up; the shell's
+   measure is widened on this page so the cards have room to breathe. */
+.page-shell:has(#projects-section) .page-nav,
+.page-shell:has(#projects-section) .page-main,
+.page-shell:has(#projects-section) .page-foot {
+  --measure: 104ch;
+}
+.page-main section > div:has(> article) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  /* stretch, not start: cards sharing a row must match height (6.7). */
+  align-items: stretch;
+}
+@media (min-width: 860px) {
+  .page-main section > div:has(> article) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.page-main article > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+.page-main article > div > div:last-child {
+  padding: 1rem 1.1rem 1.2rem;
+}
+.page-main article h3 {
+  margin-top: 0;
+}
+
+/* "live" and "code" were touching. Space the links and keep each icon on the
+   same line as its own word. */
+.page-main nav[aria-label="Project links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
+}
+.page-main nav[aria-label="Project links"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* Archive table: left-aligned, padded, and "GitHub" never wraps. */
+.page-main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  /* long descriptions must not squeeze the other columns */
+  table-layout: auto;
+}
+.page-main thead th {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+.page-main th,
+.page-main td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.page-main tbody th[scope="row"] {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  padding-right: 1.25rem;
+}
+.page-main td:last-child {
+  white-space: nowrap;
+  padding-right: 0;
+}
+
 /* Every focusable element keeps a visible ring (6.7). */
 .page-shell a:focus-visible {
   outline: 2px solid var(--theme-accent);

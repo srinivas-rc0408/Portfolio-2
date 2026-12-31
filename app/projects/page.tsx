@@ -232,29 +232,21 @@ function ProjectCard({ project, index }: { project: ProjectView; index: number }
 
         {/* A screenshot only when a real one exists — otherwise a text card,
             never a broken image and never the logo as a stand-in. */}
+        {/* A screenshot only when a real one exists. With none, render
+            nothing at all — an empty box that just repeats the project name
+            is noise, and the title is already the heading below. */}
         {project.imageUrl ? (
-          <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+          <div style={{ position: "relative", width: "100%", height: "260px", overflow: "hidden" }}>
             <Image
               src={project.imageUrl}
               alt={`Screenshot of ${project.name}`}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 860px) 100vw, 50vw"
               style={{ objectFit: "cover" }}
               priority={index < 2}
             />
           </div>
-        ) : (
-          <div
-            style={{
-              display: "flex", alignItems: "center", justifyContent: "center",
-              height: "120px", padding: "0 16px",
-              border: "1px solid var(--border)", borderRadius: "8px",
-              fontFamily: "var(--font-mono)", fontSize: "14px", color: "rgba(229,231,235,0.7)",
-            }}
-          >
-            {projectSlug(project.name)}
-          </div>
-        )}
+        ) : null}
 
         <div>
           <div>
