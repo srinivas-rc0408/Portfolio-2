@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Projects | AI / ML Engineer Portfolio",
   description:
-    "Explore Srinivas RC's portfolio: AEGIS, an air-gapped on-premise agentic AI workbench built for Smart India Hackathon 2026; ArchAgent, an AI architectural design platform built on a 4-stage Google Gemini prompt-chaining pipeline; and AquaSentinel, an underwater inspection mission-control platform. Built with Python, TypeScript, React/Next.js, LLMs, and agentic frameworks.",
+    "Projects by Srinivas R C: a codebase migration agent that upgrades Python code across a breaking API change and repairs its own mistakes; comb-llm, a 3.8B fine-tune tested against its own base model; AEGIS, an offline assistant for refinery safety documents; AquaSentinel, the control room for a prize-winning student robot; JobHunter, a job agent that cites its sources; and a fully offline Linux voice agent.",
   keywords: [
     "Software Developer Projects",
     "Developer Portfolio",
@@ -153,7 +153,7 @@ function cmsEntryToProject(e: DbCmsEntry): ProjectView {
   return {
     name: e.title,
     description: e.description,
-    imageUrl: e.imageUrl || "/images/logo.jpg",
+    imageUrl: e.imageUrl || "",
     liveUrl: e.link || "#",
     githubUrl: e.githubUrl || "#",
     tech: e.tech,

@@ -19,13 +19,13 @@ export type HomeDirEntry = (typeof HOME_DIR)[number];
 
 export const FILE_CONTENTS: Record<string, string> = {
   about:
-    "About Srinivas RC — AI / ML Engineer and AI Engineer Intern at IIT Ropar's VLED Lab. B.Tech AI & ML undergraduate building offline-first LLM systems — LangGraph agents, hybrid RAG, and local models via Ollama. Daily-drives Arch Linux and CachyOS. Type 'cd about' to open the full section.",
+    "About Srinivas R C — AI/ML Engineer, previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026). B.Tech AI & ML undergraduate building offline-first LLM systems — LangGraph agents, hybrid RAG, and local models via Ollama. Daily-drives Arch Linux and CachyOS. Type 'cd about' to open the full section.",
   projects:
-    "Recent projects: AEGIS (air-gapped agentic AI workbench — LangGraph + local Ollama models + FAISS/BM25, SIH 2026), a Codebase Version-Migration Agent (B.Tech major project), ArchAgent (AI architectural design — Gemini prompt-chaining + FLUX + Three.js), AquaSentinel (underwater inspection mission control — live demo) and Geo Measure (geospatial measurement API). Type 'cd projects' to browse with links and descriptions.",
+    "Featured projects: a Codebase Migration Agent (B.Tech major project, team), comb-llm (a 3.8B fine-tune tested against its own base model), AEGIS (offline assistant for refinery safety documents, SIH 2026), AquaSentinel (the web control room for a student team's prize-winning underwater robot), JobHunter (a job agent that cites its sources) and a fully offline Linux voice agent. Type 'cd projects' to browse with links and descriptions.",
   skills:
     "Tech: Python, TypeScript, Deep Learning, NLP, Computer Vision, LLMs, RAG, LangGraph, FastAPI, React, Next.js, Docker, PostgreSQL, Linux (Arch, CachyOS, Fedora, Pop!_OS). Type 'cd skills' to see all.",
   experience:
-    "AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles. Type 'cd experience' for details.",
+    "Previously an AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha, Aug-Nov 2026), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles. Type 'cd experience' for details.",
   contact:
     "Get in touch: email, GitHub. Type 'cd contact' for links and copy-paste.",
   education:

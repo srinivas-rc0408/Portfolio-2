@@ -25,29 +25,11 @@ export interface Project {
    *  "Research" is ongoing investigation; "Coursework" is college work.
    *  This replaces the old "active" badge, which every card claimed. */
   status: "Live" | "Prototype" | "Research" | "Coursework";
+  /** Optional prize badge. The award belongs to whoever won it — for
+   *  AquaSentinel that is the RRCE team, not Srinivas. */
+  award?: string;
 }
 
-/**
- * NOT PUBLISHED — AquaSentinel is held back until the RRCE team agrees to a
- * public credit for the dashboard software. The robot and the INNOVEX 2026
- * first prize are the team's, and their own project page credits a team member
- * for software, so publishing "I built the software" would contradict it.
- * The corrected copy is kept here so nothing has to be rewritten later; it is
- * deliberately NOT part of `projects`, so it reaches neither the site nor
- * Jerry. When consent arrives this becomes featured #4 and Geo Measure moves
- * to More work.
- */
-export const AQUASENTINEL_PENDING_CONSENT: Project = {
-  name: "AquaSentinel — Underwater Inspection Robot Platform",
-  description:
-    "The web control room for a student team's underwater inspection robot. I built the web software; the team at RRCE (RajaRajeswari College of Engineering), Bengaluru designed and built the robot. The dashboard links to an ESP32-CAM for a connection test, a live video proxy and snapshots, and the proxy accepts only private network addresses so it cannot be used to reach other servers. Gemini 2.5 Flash inspects captured images for cracks, corrosion, algae and leaks and suggests a fix in English and Kannada. Also a map route planner, mission controls, an interactive 3D model of the robot, saved inspection history and PDF reports. In the public demo, sensor readings are simulated, and Gemini does the detection — it is not a custom-trained model.",
-  imageUrl: "/images/projects/aquasentinel.jpg",
-  liveUrl: "https://aqua-wheat.vercel.app",
-  githubUrl: "https://github.com/srinivas-rc0408/aquasentinel",
-  tech: ["React 19", "Express", "TypeScript", "PostgreSQL (Neon)", "Gemini 2.5 Flash", "ESP32-CAM", "Leaflet", "Three.js"],
-  tier: "featured",
-  status: "Live",
-};
 
 export const projects: Project[] = [
   // ---- Featured, in order ------------------------------------------------
@@ -85,15 +67,16 @@ export const projects: Project[] = [
     status: "Prototype",
   },
   {
-    name: "Geo Measure",
+    name: "AquaSentinel",
     description:
-      "Upload a map file and get the true area and length of every feature. Each result is checked by a second method. 122 backend tests, 94% coverage. Hosted on a free tier, so the first load can take a minute.",
-    imageUrl: "",
-    liveUrl: "https://geo-measure.onrender.com",
-    githubUrl: "https://github.com/srinivas-rc0408/geospatial-measurement-api",
-    tech: ["Python", "FastAPI", "React", "PostgreSQL", "Docker"],
+      "The web control room for a student team's underwater inspection robot. I built the web software; the team at RRCE Bengaluru built the robot and won first prize with it at INNOVEX 2026. It connects to an ESP32-CAM, finds defects in images with Gemini, plans routes and exports PDF reports. Sensor readings in the public demo are simulated.",
+    imageUrl: "/images/projects/aquasentinel.jpg",
+    liveUrl: "https://aqua-wheat.vercel.app",
+    githubUrl: "https://github.com/srinivas-rc0408/aquasentinel",
+    tech: ["React 19", "TypeScript", "Express", "PostgreSQL", "Gemini 2.5 Flash", "ESP32-CAM", "Leaflet", "Three.js"],
     tier: "featured",
     status: "Live",
+    award: "First prize, INNOVEX 2026, RRCE Bengaluru",
   },
   {
     name: "JobHunter",
@@ -119,6 +102,17 @@ export const projects: Project[] = [
   },
 
   // ---- More work ---------------------------------------------------------
+  {
+    name: "Geo Measure",
+    description:
+      "Upload a map file and get the true area and length of every feature. Each result is checked by a second method. 122 backend tests, 94% coverage. Hosted on a free tier, so the first load can take a minute.",
+    imageUrl: "",
+    liveUrl: "https://geo-measure.onrender.com",
+    githubUrl: "https://github.com/srinivas-rc0408/geospatial-measurement-api",
+    tech: ["Python", "FastAPI", "React", "PostgreSQL", "Docker"],
+    tier: "more",
+    status: "Live",
+  },
   {
     name: "ArchAgent",
     description:

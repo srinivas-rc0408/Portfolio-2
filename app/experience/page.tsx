@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Experience | Independent AI Project Work · Open to Placements",
-  description: `Experience of ${SITE_NAME}: AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha), Core Member and Head of Media at the Yantra IoT Club (REVA University), plus self-directed work building offline-first LLM and agentic AI systems (AEGIS, ArchAgent, AquaSentinel). Open to AI/ML and SDE internships and 2027 roles.`,
+  description: `Experience of ${SITE_NAME}: AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha, Aug-Nov 2026), Core Member and Head of Media at the Yantra IoT Club (REVA University), plus self-directed work on offline-first LLM and agentic AI systems — a codebase migration agent, comb-llm and AEGIS. Open to AI/ML and SDE internships and 2027 roles.`,
   keywords: [
     `${SITE_NAME} Experience`,
     "AI / ML Engineer",

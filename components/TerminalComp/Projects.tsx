@@ -379,13 +379,23 @@ const Projects: React.FC = () => {
                     className="absolute inset-0"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   >
-                    <SmartImage
-                      src={project.imageUrl}
-                      alt={`${project.name} project screenshot`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-150 group-hover:scale-110"
-                    />
+                    {project.imageUrl ? (
+                      <SmartImage
+                        src={project.imageUrl}
+                        alt={`Screenshot of ${project.name}`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-150 group-hover:scale-110"
+                      />
+                    ) : (
+                      /* No real screenshot yet — a clean text card, never a
+                         broken image and never the logo as a stand-in. */
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-white/[0.06] to-transparent px-4">
+                        <span className="text-center font-mono text-sm font-semibold text-white/70">
+                          {projectSlug(project.name)}
+                        </span>
+                      </div>
+                    )}
                   </motion.div>
                   <div
                     className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/20 to-transparent"
@@ -452,46 +462,54 @@ const Projects: React.FC = () => {
                   </button>
 
                   {/* Terminal-style command line - Mobile responsive */}
-                  <div
-                    className="bg-gray-800/50 rounded-md p-2 sm:p-4 font-mono text-xs sm:text-sm border border-gray-700/50 overflow-hidden cursor-pointer select-none hover:border-[var(--accent)] transition-colors"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Copy git clone command for ${project.name}`}
-                    onClick={() => copyCloneCommand(project, globalIndex)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        copyCloneCommand(project, globalIndex);
-                      }
-                    }}
-                  >
-                    <div className="flex items-center space-x-1 sm:space-x-2 text-white min-w-0">
-                      <span
-                        className="text-white flex-shrink-0"
-                        aria-hidden="true"
-                      >
-                        $
-                      </span>
-                      <span className="text-gray-400 flex-shrink-0">
-                        git clone
-                      </span>
-                      <span className="text-white min-w-0 flex-1 break-all sm:truncate">
-                        {project.githubUrl}.git
-                      </span>
-                      <span className="flex items-center space-x-2 flex-shrink-0">
-                        {copiedIndex === globalIndex ? (
-                          <span className="text-white/80 text-[10px] sm:text-xs">
-                            Copied!
-                          </span>
-                        ) : (
-                          <span className="text-gray-400/80 text-[10px] sm:text-xs hidden sm:inline">
-                            Click to copy
-                          </span>
-                        )}
-                        <CopyIcon className={copiedIndex === globalIndex ? "text-white" : "text-gray-400"} />
-                      </span>
+                  {project.githubUrl ? (
+                    <div
+                      className="bg-gray-800/50 rounded-md p-2 sm:p-4 font-mono text-xs sm:text-sm border border-gray-700/50 overflow-hidden cursor-pointer select-none hover:border-[var(--accent)] transition-colors"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Copy git clone command for ${project.name}`}
+                      onClick={() => copyCloneCommand(project, globalIndex)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          copyCloneCommand(project, globalIndex);
+                        }
+                      }}
+                    >
+                      <div className="flex items-center space-x-1 sm:space-x-2 text-white min-w-0">
+                        <span
+                          className="text-white flex-shrink-0"
+                          aria-hidden="true"
+                        >
+                          $
+                        </span>
+                        <span className="text-gray-400 flex-shrink-0">
+                          git clone
+                        </span>
+                        <span className="text-white min-w-0 flex-1 break-all sm:truncate">
+                          {project.githubUrl}.git
+                        </span>
+                        <span className="flex items-center space-x-2 flex-shrink-0">
+                          {copiedIndex === globalIndex ? (
+                            <span className="text-white/80 text-[10px] sm:text-xs">
+                              Copied!
+                            </span>
+                          ) : (
+                            <span className="text-gray-400/80 text-[10px] sm:text-xs hidden sm:inline">
+                              Click to copy
+                            </span>
+                          )}
+                          <CopyIcon className={copiedIndex === globalIndex ? "text-white" : "text-gray-400"} />
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    /* comb-llm is not published: show a plain note, not
+                       a "git clone .git" line with an empty URL. */
+                    <div className="rounded-md border border-gray-700/50 bg-gray-800/50 p-2 font-mono text-xs text-gray-400 sm:p-4 sm:text-sm">
+                      Code not public
+                    </div>
+                  )}
 
                   {/* Links Section - Mobile optimized */}
                   <footer className="flex flex-col sm:flex-row items-start sm:items-center justify-between pt-3 border-t border-gray-700/30 space-y-2 sm:space-y-0">
@@ -511,8 +529,7 @@ const Projects: React.FC = () => {
                           <span>live</span>
                         </a>
                       )}
-                      <a
-                        href={project.githubUrl}
+                      {project.githubUrl && (<a href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center space-x-1 sm:space-x-2 text-gray-400 hover:text-white transition-all duration-150 hover:scale-105 font-mono text-sm sm:text-base"
@@ -520,7 +537,7 @@ const Projects: React.FC = () => {
                       >
                         <GitHubIcon />
                         <span>code</span>
-                      </a>
+                      </a>)}
                     </nav>
 
                     {/* Status indicator */}
@@ -683,14 +700,13 @@ const Projects: React.FC = () => {
                   {detailProject.description}
                 </p>
                 <div className="flex gap-3 pt-1">
-                  <a
-                    href={detailProject.githubUrl}
+                  {detailProject.githubUrl && (<a href={detailProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[rgba(var(--theme-accent-rgb),0.5)] bg-[rgba(var(--theme-accent-rgb),0.12)] px-3 py-2 text-sm text-white transition-all hover:bg-[rgba(var(--theme-accent-rgb),0.22)] active:scale-95"
                   >
                     <GitHubIcon /> View Code
-                  </a>
+                  </a>)}
                   {detailProject.liveUrl && detailProject.liveUrl !== "#" && (
                     <a
                       href={detailProject.liveUrl}

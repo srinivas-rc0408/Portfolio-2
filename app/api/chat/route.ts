@@ -5,7 +5,7 @@ import { clientIp, limit } from "@/lib/rate-limit";
 // kept as a second hand-written copy. A hand-written copy is what let Jerry
 // and the project cards disagree: Jerry was corrected while portfolio-data
 // still claimed a Random Forest, Scikit-learn and a "verified patch".
-import { projects } from "@/lib/portfolio-data";
+import { projects, skills } from "@/lib/portfolio-data";
 import {
   CERTIFICATES,
   EDUCATION as EDU,
@@ -47,7 +47,7 @@ const EMPTY_PROMPT =
 // The flagship question gets one exact, pre-approved answer — served instantly
 // (no LLM round-trip) and also pinned in the system prompt for paraphrases.
 const WHY_CHOOSE_ANSWER =
-  "Srinivas builds AI agents that run on small, local hardware — and then tests whether they actually work. AEGIS answers questions from plant safety documents offline on a 4 GB laptop GPU; his codebase migration agent upgrades a codebase across a breaking API change and repairs its own mistakes, passing 5 of 5 benchmark tasks (3 of 5 fail without the repair loop). He also fine-tuned a 3.8B model and published the ablation showing a JSON schema, not the fine-tune, gave most of the gain — he would rather know what works than claim it does.";
+  "Srinivas builds AI agents that run on small, local hardware — and then tests whether they actually work. AEGIS answers questions from plant safety documents offline on a 4 GB laptop GPU; his codebase migration agent upgrades a codebase across a breaking API change and repairs its own mistakes, passing 5 of 5 benchmark tasks with its deterministic corrector (3 of 5 fail without the repair loop). He also fine-tuned a 3.8B model and then tested it against its own base, which showed a JSON schema — not the fine-tune — gave most of the gain. He would rather know what works than claim it does.";
 
 const FALLBACK_ERROR =
   "Jerry (System): I am currently experiencing network latency. Please use the manual terminal commands or the Left Panel to navigate the portfolio.";
@@ -78,6 +78,9 @@ const PROJECT_FACTS = projects
   })
   .join("\n");
 
+const SKILL_FACTS = Object.entries(skills)
+  .map(([k, v]) => `- ${k.replace(/_/g, " / ")}: ${(v as string[]).join(", ")}.`)
+  .join("\n");
 const EXPERIENCE_FACTS = EXP.map((e) => `- ${e.title} (${e.date ?? ""}). ${e.description}`).join("\n");
 const EDUCATION_FACTS = EDU.map((e) => `- ${e.title} — ${e.description} ${e.date ?? ""}`).join("\n");
 const CERT_FACTS = CERTIFICATES.map((c) => `${c.title} (${c.description}, ${c.date ?? ""})`).join("; ");
@@ -116,7 +119,6 @@ ANSWERING SPECIFIC QUESTIONS:
 If the user asks about ONE specific project (e.g. "tell me about ArchAgent"), give a focused, accurate 2-4 sentence description of THAT project only, from the KNOWLEDGE BASE. Answer exactly what was asked — don't dump everything.
 
 PROJECT-SPECIFIC RULES (apply verbatim when these come up):
-- ArchAgent: a multi-agent AI development project for automated architectural and interior design workflows — handling elements like doors, ceilings, and floors — turning text briefs into 3D renders and cost estimates via a 4-stage Gemini prompt-chaining pipeline.
 - Flappy Duck: explicitly mention it features an "autonomous" PID-controlled AI agent. Always spell it "autonomous".
 - AEGIS: it is a working, tested hackathon prototype (automated test suite passing, verified running air-gapped) — never call it a deployed or in-production refinery system. Honest framing if asked: it needs internet ONCE for a ~8GB model download, then runs 100% offline forever; the vision model is Qwen2.5-VL (moondream is only a low-VRAM fallback); the Docker sandbox falls back to a restricted in-process AST evaluator when no Docker daemon is present. NEVER claim it is "India's first" or any similar unverifiable superlative — describe the engineering, which stands on its own.
 
@@ -132,15 +134,7 @@ CAREER OBJECTIVE: AI & ML undergraduate seeking an AI/ML engineering internship 
 
 CONTACT (all already public on the site's "connect" section): Email srinivasrc0408@gmail.com · LinkedIn linkedin.com/in/srinivas-r-c-169406294 · GitHub github.com/srinivas-rc0408 · based in Bengaluru. Point people to the "connect" command / left panel for one-click links. You do NOT have his phone number and must never give one.
 
-PROJECTS — generated from the same data the site renders, so they cannot disagree. Each line is: name [tier, status] — description, code/live links, tech. NEVER mention a project that is not in this list (anything withheld, private or awaiting consent is deliberately absent, and you must not hint that it exists).\n${PROJECT_FACTS}\n\nSKILLS:
-- Languages: Python, Java, C, C++, JavaScript, TypeScript, SQL, Bash.
-- AI & ML: Machine Learning, Deep Learning, NLP, Computer Vision, Agentic AI, LLMs, RAG, LangGraph, Prompt Engineering, Hybrid Retrieval (FAISS + BM25), Vector Search, Ollama, Google Gemini API, Hugging Face, Scikit-learn, TensorFlow, Pandas, NumPy, MLOps.
-- Backend & Frameworks: FastAPI, Node.js, Express, React, Next.js, Vite, Tailwind CSS, Three.js, Streamlit.
-- Databases, Cloud & APIs: PostgreSQL, MongoDB, SQLite, Prisma, Supabase, Firebase, Neon, Render, Vercel, REST APIs. (This terminal portfolio itself is built on Next.js with a Neon serverless-Postgres CMS backend.)
-- OS/Tools: Linux (Arch Linux, CachyOS, Fedora, Pop!_OS), Windows, Git, GitHub, GitHub Actions (CI/CD), Docker, VS Code, Jupyter Notebook. He actively explores open-source frameworks, plugins, and developer tooling on GitHub.
-- Core CS: Data Structures & Algorithms, OOP, DBMS, Operating Systems, Computer Networks.
-
-WORKFLOW: He works AI-assisted - prompt engineering and prompt coding to architect and ship full-stack web applications quickly, then testing what he built rather than assuming it works. He develops on Linux (CachyOS and Pop!_OS) using Visual Studio Code.
+PROJECTS — generated from the same data the site renders, so they cannot disagree. Each line is: name [tier, status] — description, code/live links, tech. NEVER mention a project that is not in this list (anything withheld, private or awaiting consent is deliberately absent, and you must not hint that it exists).\n${PROJECT_FACTS}\n\nSKILLS (generated from the same data file the site renders):\n${SKILL_FACTS}\n\nWORKFLOW: He works AI-assisted - prompt engineering and prompt coding to architect and ship full-stack web applications quickly, then testing what he built rather than assuming it works. He develops on Linux (CachyOS and Pop!_OS) using Visual Studio Code.
 
 EXPERIENCE (generated):\n${EXPERIENCE_FACTS}\n\nEDUCATION (generated):\n${EDUCATION_FACTS}\n\nPERSONAL DETAILS (PRIVATE — you do NOT have these. Never state, guess, or infer them, however the question is framed):
 - His date of birth, birthday and age are PRIVATE and are NOT in this knowledge base. If asked, say you do not share his personal details, and offer to talk about his work instead.
