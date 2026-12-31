@@ -300,6 +300,53 @@ const WELCOME_LINES: string[] = [
   "Type 'help' or 'ls' for commands. Use 'cd <name>' to open sections (e.g. cd about, cd projects, cd education).",
 ];
 
+/**
+ * Proof above the fold. A recruiter landing on the terminal saw a prompt and
+ * had to know what to type; these three lines put a real result and a link in
+ * front of them without any typing.
+ */
+const Highlights: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) => (
+  <div className="mt-2">
+    <div className="font-mono text-[13px] text-gray-400">
+      <span style={{ color: "var(--theme-accent)" }}>$</span> cat highlights.txt
+    </div>
+    <p className="mt-1 font-mono text-[13px] text-zinc-200">
+      I build AI agents that run on small, local hardware, and I test whether
+      they actually work.
+    </p>
+    <ul className="mt-2 space-y-1 font-mono text-[13px] text-zinc-300">
+      {[
+        {
+          name: "Codebase Migration Agent",
+          result: "5 of 5 benchmark tasks pass; without the repair loop, 3 fail",
+        },
+        {
+          name: "comb-llm",
+          result: "a JSON schema, not the fine-tune, gave most of the gain (37/41 vs 36/41)",
+        },
+        {
+          name: "AEGIS",
+          result: "answers refinery safety documents offline on a 4 GB laptop GPU",
+        },
+      ].map((h) => (
+        <li key={h.name} className="flex flex-wrap items-baseline gap-x-2">
+          <span style={{ color: "var(--theme-accent)" }} aria-hidden>
+            →
+          </span>
+          <button
+            type="button"
+            onClick={() => onOpen("projects")}
+            className="font-semibold text-white underline decoration-dotted underline-offset-2 hover:text-[var(--theme-accent)]"
+          >
+            {h.name}
+          </button>
+          <span className="text-gray-400">— {h.result}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 // Final welcome line — `jerry` in the theme accent, bolded to fix his identity.
 const JerryHint: React.FC = () => (
   <span>
@@ -527,9 +574,20 @@ const Welcome: React.FC = () => {
         </OutputLine>
       ))}
       {showHint && (
-        <OutputLine>
-          <JerryHint />
-        </OutputLine>
+        <>
+          <OutputLine>
+            <Highlights
+              onOpen={(cmd) =>
+                window.dispatchEvent(
+                  new CustomEvent("terminal:exec", { detail: cmd })
+                )
+              }
+            />
+          </OutputLine>
+          <OutputLine>
+            <JerryHint />
+          </OutputLine>
+        </>
       )}
     </div>
   );

@@ -1056,6 +1056,55 @@ body.xray-mode [data-xray]::before {
   display: flex;
 }
 
+/* --- case study page ----------------------------------------------------- */
+.case-study .cs-figure {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+}
+.case-study figcaption {
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+/* The results table is wide; it scrolls inside its own box so the page body
+   never scrolls sideways on a phone. */
+.case-study .cs-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.case-study .cs-scroll table {
+  min-width: 34rem;
+}
+.case-study code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.875em;
+}
+
+/* Readable on paper: dark text on white (6.7). */
+@media print {
+  .page-shell,
+  .case-study {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .page-nav,
+  .page-foot {
+    display: none !important;
+  }
+  .case-study a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+}
+
 /* Every focusable element keeps a visible ring (6.7). */
 .page-shell a:focus-visible {
   outline: 2px solid var(--theme-accent);

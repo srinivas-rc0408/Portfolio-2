@@ -25,6 +25,8 @@ export interface Project {
    *  "Research" is ongoing investigation; "Coursework" is college work.
    *  This replaces the old "active" badge, which every card claimed. */
   status: "Live" | "Prototype" | "Research" | "Coursework";
+  /** Internal case-study page, when one exists. */
+  caseStudy?: string;
   /** Optional prize badge. The award belongs to whoever won it — for
    *  AquaSentinel that is the RRCE team, not Srinivas. */
   award?: string;
@@ -54,6 +56,7 @@ export const projects: Project[] = [
     tech: ["Python", "Phi-4-mini", "QLoRA", "Unsloth", "Ollama", "JSON Schema"],
     tier: "featured",
     status: "Research",
+    caseStudy: "/projects/comb-llm",
   },
   {
     name: "AEGIS",

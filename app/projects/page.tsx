@@ -150,6 +150,7 @@ interface ProjectView {
   tier: "featured" | "more" | "archive";
   status: string;
   award?: string;
+  caseStudy?: string;
 }
 
 /** cms_entry has no tier/status/award column — match the row back to the
@@ -186,6 +187,7 @@ function cmsEntryToProject(e: DbCmsEntry): ProjectView {
     tier: canon?.tier ?? "more",
     status: canon?.status ?? "Prototype",
     award: canon?.award,
+    caseStudy: canon?.caseStudy,
   };
 }
 
@@ -297,6 +299,14 @@ function ProjectCard({ project, index }: { project: ProjectView; index: number }
 
           <footer>
             <nav aria-label="Project links">
+              {project.caseStudy && (
+                <a href={project.caseStudy} aria-label={`Read the ${project.name} case study`}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <span aria-hidden>▸</span>
+                    <span>case study</span>
+                  </span>
+                </a>
+              )}
               {project.liveUrl && project.liveUrl !== "#" && (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
                    aria-label={`View ${project.name} live demo`} itemProp="url">
@@ -341,6 +351,7 @@ export default async function Projects() {
           tier: p.tier,
           status: p.status,
           award: p.award,
+          caseStudy: p.caseStudy,
         }));
   } catch {
     // DB unreachable — degrade to the static seed data so the page still renders.
@@ -354,6 +365,7 @@ export default async function Projects() {
       tier: p.tier,
       status: p.status,
       award: p.award,
+      caseStudy: p.caseStudy,
     }));
   }
 
