@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 // Enhanced SEO Metadata
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Projects | AI / ML Engineer Portfolio",
+  title: "Projects | AI/ML Engineer Portfolio",
   description:
     "Projects by Srinivas R C: a codebase migration agent that upgrades Python code across a breaking API change and repairs its own mistakes; comb-llm, a 3.8B fine-tune tested against its own base model; AEGIS, an offline assistant for refinery safety documents; AquaSentinel, the control room for a prize-winning student robot; JobHunter, a job agent that cites its sources; and a fully offline Linux voice agent.",
   keywords: [
@@ -34,32 +34,32 @@ export const metadata: Metadata = {
     "Open Source Projects",
     "GitHub Portfolio",
   ],
-  authors: [{ name: "Srinivas RC", url: SITE_URL }],
-  creator: "Srinivas RC",
-  publisher: "Srinivas RC",
+  authors: [{ name: "Srinivas R C", url: SITE_URL }],
+  creator: "Srinivas R C",
+  publisher: "Srinivas R C",
   openGraph: {
-    title: "Projects | AI / ML Engineer Portfolio",
+    title: "Projects | AI/ML Engineer Portfolio",
     description:
-      "Portfolio showcasing web applications, AI projects, and machine learning implementations by Srinivas RC. Built with TypeScript, Python, and modern web technologies. All projects open-source on GitHub.",
+      "Portfolio showcasing web applications, AI projects, and machine learning implementations by Srinivas R C. Built with TypeScript, Python, and modern web technologies. All projects open-source on GitHub.",
     type: "website",
     url: `${SITE_URL}/projects`,
-    siteName: "Srinivas RC — AI / ML Engineer",
+    siteName: "Srinivas R C — AI/ML Engineer",
     locale: "en_IN",
     images: [
       {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "Srinivas RC — AI / ML Engineer Projects",
+        alt: "Srinivas R C — AI/ML Engineer Projects",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-        title: "Projects | AI / ML Engineer Portfolio",
+        title: "Projects | AI/ML Engineer Portfolio",
     description:
-      "Agentic AI systems and machine learning web applications by an AI / ML Engineer.",
+      "Agentic AI systems and machine learning web applications by an AI/ML Engineer.",
     images: [OG_IMAGE_URL],
   },
   robots: {
@@ -150,6 +150,7 @@ interface ProjectView {
   tier: "featured" | "more" | "archive";
   status: string;
   award?: string;
+  caseStudy?: string;
 }
 
 /** cms_entry has no tier/status/award column — match the row back to the
@@ -186,6 +187,7 @@ function cmsEntryToProject(e: DbCmsEntry): ProjectView {
     tier: canon?.tier ?? "more",
     status: canon?.status ?? "Prototype",
     award: canon?.award,
+    caseStudy: canon?.caseStudy,
   };
 }
 
@@ -232,29 +234,21 @@ function ProjectCard({ project, index }: { project: ProjectView; index: number }
 
         {/* A screenshot only when a real one exists — otherwise a text card,
             never a broken image and never the logo as a stand-in. */}
+        {/* A screenshot only when a real one exists. With none, render
+            nothing at all — an empty box that just repeats the project name
+            is noise, and the title is already the heading below. */}
         {project.imageUrl ? (
-          <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+          <div style={{ position: "relative", width: "100%", height: "260px", overflow: "hidden" }}>
             <Image
               src={project.imageUrl}
               alt={`Screenshot of ${project.name}`}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 860px) 100vw, 50vw"
               style={{ objectFit: "cover" }}
               priority={index < 2}
             />
           </div>
-        ) : (
-          <div
-            style={{
-              display: "flex", alignItems: "center", justifyContent: "center",
-              height: "120px", padding: "0 16px",
-              border: "1px solid var(--border)", borderRadius: "8px",
-              fontFamily: "var(--font-mono)", fontSize: "14px", color: "rgba(229,231,235,0.7)",
-            }}
-          >
-            {projectSlug(project.name)}
-          </div>
-        )}
+        ) : null}
 
         <div>
           <div>
@@ -305,6 +299,14 @@ function ProjectCard({ project, index }: { project: ProjectView; index: number }
 
           <footer>
             <nav aria-label="Project links">
+              {project.caseStudy && (
+                <a href={project.caseStudy} aria-label={`Read the ${project.name} case study`}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <span aria-hidden>▸</span>
+                    <span>case study</span>
+                  </span>
+                </a>
+              )}
               {project.liveUrl && project.liveUrl !== "#" && (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
                    aria-label={`View ${project.name} live demo`} itemProp="url">
@@ -349,6 +351,7 @@ export default async function Projects() {
           tier: p.tier,
           status: p.status,
           award: p.award,
+          caseStudy: p.caseStudy,
         }));
   } catch {
     // DB unreachable — degrade to the static seed data so the page still renders.
@@ -362,6 +365,7 @@ export default async function Projects() {
       tier: p.tier,
       status: p.status,
       award: p.award,
+      caseStudy: p.caseStudy,
     }));
   }
 
@@ -371,10 +375,10 @@ export default async function Projects() {
     "@type": "ItemList",
     name: "Software Development Projects Portfolio",
     description:
-      "Portfolio of web applications, AI, and machine learning projects by Srinivas RC",
+      "Portfolio of web applications, AI, and machine learning projects by Srinivas R C",
     author: {
       "@type": "Person",
-      name: "Srinivas RC",
+      name: "Srinivas R C",
       url: SITE_URL,
     },
     itemListElement: projectsData.map((project, index) => ({
@@ -396,7 +400,7 @@ export default async function Projects() {
         programmingLanguage: project.tech,
         creator: {
           "@type": "Person",
-          name: "Srinivas RC",
+          name: "Srinivas R C",
         },
       },
     })),
@@ -475,11 +479,11 @@ export default async function Projects() {
         <div lang="en">
           {/* Header */}
           <header>
-            <TerminalIcon />
             <h1 id="projects-heading" itemProp="name">
+              <TerminalIcon />
               Projects
             </h1>
-            <span>{projectsData.length} repos</span>
+            <span>{projectsData.length} projects</span>
           </header>
 
           {/* Featured */}
@@ -549,15 +553,6 @@ export default async function Projects() {
           </section>
           )}
 
-          {/* Summary footer */}
-          <footer>
-            <div>
-              <span>Total projects: {projectsData.length}</span>
-              <div>
-                <div></div>
-              </div>
-            </div>
-          </footer>
         </div>
       </section>
       </PageShell>

@@ -291,7 +291,7 @@ const Projects: React.FC = () => {
           aria-hidden="true"
         ></div>
         <span className="text-white/60 text-xs sm:text-sm font-mono">
-          {projectsData.length} repos
+          {projectsData.length} projects
         </span>
       </header>
 

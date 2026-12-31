@@ -259,7 +259,7 @@ body:not(:has(.app-shell)) {
   }
 }
 
-/* === Boot sequence: ch-precise typing for "Compiling Profile: Srinivas RC..." (33 chars) === */
+/* === Boot sequence: ch-precise typing for "Compiling Profile: Srinivas R C..." (34 chars) === */
 @keyframes blinkCursor {
   0%, 100% { border-right-color: var(--boot-accent, var(--accent)); }
   50% { border-right-color: transparent; }
@@ -267,7 +267,7 @@ body:not(:has(.app-shell)) {
 
 @keyframes typeText {
   from { width: 0; }
-  to { width: 33ch; }
+  to { width: 34ch; }
 }
 
 /* Failsafe: if JS never hydrates (chunk load failure, blocked script), the
@@ -947,6 +947,270 @@ body.xray-mode [data-xray]::before {
   flex: none;
   color: var(--theme-accent);
   vertical-align: -0.18em;
+}
+
+/* --- /projects: card grid, link row, archive table ----------------------- */
+
+/* The page was one very long column. Two columns from 860px up; the shell's
+   measure is widened on this page so the cards have room to breathe. */
+.page-shell[data-page="/projects"] .page-nav,
+.page-shell[data-page="/projects"] .page-main,
+.page-shell[data-page="/projects"] .page-foot {
+  --measure: 104ch;
+}
+.page-shell[data-page="/projects"] .page-main section > div:has(> article) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  /* stretch, not start: cards sharing a row must match height (6.7). */
+  align-items: stretch;
+}
+@media (min-width: 860px) {
+  .page-shell[data-page="/projects"] .page-main section > div:has(> article) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.page-shell[data-page="/projects"] .page-main article > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+.page-shell[data-page="/projects"] .page-main article > div > div:last-child {
+  padding: 1rem 1.1rem 1.2rem;
+}
+.page-shell[data-page="/projects"] .page-main article h3 {
+  margin-top: 0;
+}
+
+/* "live" and "code" were touching. Space the links and keep each icon on the
+   same line as its own word. */
+.page-shell[data-page="/projects"] .page-main nav[aria-label="Project links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
+}
+.page-shell[data-page="/projects"] .page-main nav[aria-label="Project links"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* Archive table: left-aligned, padded, and "GitHub" never wraps. */
+.page-shell[data-page="/projects"] .page-main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  /* long descriptions must not squeeze the other columns */
+  table-layout: auto;
+}
+.page-shell[data-page="/projects"] .page-main thead th {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+.page-shell[data-page="/projects"] .page-main th,
+.page-shell[data-page="/projects"] .page-main td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.9rem 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.page-shell[data-page="/projects"] .page-main tbody th[scope="row"] {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  padding-right: 1.25rem;
+}
+.page-shell[data-page="/projects"] .page-main td:last-child {
+  white-space: nowrap;
+  padding-right: 0;
+}
+
+/* /contact lays each item out as
+       <div><div><Icon/></div><div><p>LABEL</p><a>value</a></div></div>
+   so the icon's own wrapper div pushed it onto the line above its label.
+   Make that row a flex line. */
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) > div:first-child {
+  flex: none;
+  padding-top: 0.15rem;
+}
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) p {
+  margin: 0 0 0.15rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* Social links ran together as "GitHubLinkedIn". */
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] a > div {
+  display: inline-flex;
+  flex: none;
+}
+
+/* --- /skills: chips must wrap, never widen the page ----------------------
+   At 360px the chip row was laid out beside its label and pushed the document
+   to 404px, so the whole page scrolled sideways. Stack label over chips and
+   let the chip row take the full width. */
+.page-shell[data-page="/skills"] .page-main [role="list"] {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0.4rem;
+}
+.page-shell[data-page="/skills"] .page-main [role="listitem"] {
+  /* a long token (e.g. "Hybrid Retrieval (FAISS, BM25)") must break, not
+     force the line wider than the screen */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Nothing on any page may make the document wider than the viewport. */
+.page-shell,
+.page-shell .page-main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.page-main pre,
+.page-main code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* --- /contact: the panels had borders but no inner padding ---------------- */
+.page-shell[data-page="/contact"] .page-main section > div,
+.page-shell[data-page="/contact"] .page-main section {
+  padding-inline: 0;
+}
+.page-shell[data-page="/contact"] .page-main > section {
+  padding: 0;
+  border: 0;
+}
+
+/* --- /projects: show the whole picture, don't crop it -------------------- */
+.page-shell[data-page="/projects"] .page-main article img {
+  /* cover cropped the migration chart and the niri panel. contain shows the
+     whole image; the dark plate keeps the letterboxing from looking broken. */
+  object-fit: contain !important;
+  background: #0b0b0b;
+  padding: 0.5rem;
+}
+/* The small file name at the top of a card sat flush against the border. */
+.page-shell[data-page="/projects"] .page-main article > div > header {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* /about puts a decorative icon in its own <div> before each h3, and /skills
+   puts one before each "…_modules:" label. Both are block-level, so the icon
+   stranded itself on the line above. Pull each one inline with its own text.
+   Scoped per page — the earlier unscoped version of this rule is what broke
+   /about's layout. */
+.page-shell[data-page="/about"] .page-main div:has(> svg:only-child) {
+  display: inline-flex;
+  margin-right: 0.45rem;
+  vertical-align: -0.2em;
+}
+.page-shell[data-page="/about"] .page-main div:has(> svg:only-child) + h3 {
+  display: inline;
+}
+.page-shell[data-page="/skills"] .page-main div:has(> svg + span) {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* A8 — Tailwind's preflight removes list markers, so every <ul> on these
+   pages rendered as unindented plain lines. Put the bullets back. */
+.page-main ul {
+  list-style: disc outside;
+}
+.page-main ol {
+  list-style: decimal outside;
+}
+.page-main ul ul {
+  list-style: circle outside;
+}
+
+/* A7 — case-study table: the last column was clipped at 360px and the cells
+   had no inner padding. Give the scroller a real overflow, pad every cell,
+   and separate the caption from the table that follows it. */
+.case-study .cs-scroll {
+  margin-top: 1rem;
+}
+.case-study .cs-figure + .cs-scroll {
+  margin-top: 1.25rem;
+}
+.case-study .cs-scroll table {
+  min-width: 38rem;
+  border-collapse: collapse;
+}
+.case-study .cs-scroll th,
+.case-study .cs-scroll td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.case-study .cs-scroll th[scope="row"] {
+  white-space: normal;
+  min-width: 15rem;
+}
+.case-study .cs-scroll thead th {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* A10 — the availability line was split across two block divs. */
+.page-shell[data-page="/contact"] .page-main footer > div,
+.page-shell[data-page="/contact"] .page-main section > footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+/* A12 — nav, content and footer must share one measure and one gutter. */
+.page-nav,
+.page-main,
+.page-foot {
+  width: min(100% - 2rem, var(--measure));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.page-foot p {
+  text-align: left;
 }
 
 /* Every focusable element keeps a visible ring (6.7). */

@@ -33,9 +33,9 @@ export const FILE_CONTENTS: Record<string, string> = {
   certificates:
     "Certifications and credentials. Type 'certificates' to view (managed via the admin panel).",
   welcome:
-    "Hi, I'm Srinivas RC. Welcome to my portfolio terminal. Type 'help' or 'ls' for commands.",
+    "Hi, I'm Srinivas R C. Welcome to my portfolio terminal. Type 'help' or 'ls' for commands.",
   README:
-    "Portfolio terminal — Srinivas RC. Commands: help, about, projects, skills, experience, education, certificates, contact, resume, ai <question>, play archman, admin, clear. Type 'help' for the full menu.",
+    "Portfolio terminal — Srinivas R C. Commands: help, about, projects, skills, experience, education, certificates, contact, resume, ai <question>, play archman, admin, clear. Type 'help' for the full menu.",
 };
 
 /** Format ls -l style: permissions, fake size, date, name */

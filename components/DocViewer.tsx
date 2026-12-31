@@ -12,7 +12,7 @@ import { PRIVATE_RESOURCE } from "@/lib/cms";
 /**
  * Fullscreen document viewer — a transparent glass popup that previews a PDF
  * (or any embeddable doc) in-page with a fast loading state, and a branded
- * download button at the bottom ("Srinivas RC's <Label>.pdf").
+ * download button at the bottom ("Srinivas R C's <Label>.pdf").
  *
  * Opened from anywhere via:
  *   window.dispatchEvent(new CustomEvent("doc:view", { detail: { label, url } }))
@@ -174,8 +174,8 @@ export default function DocViewer() {
     track("document_downloaded", { document: doc.label });
     const a = document.createElement("a");
     a.href = doc.url;
-    // Branded filename: "Srinivas RC's Resume.pdf"
-    a.download = `Srinivas RC's ${doc.label}.pdf`;
+    // Branded filename: "Srinivas R C's Resume.pdf"
+    a.download = `Srinivas R C's ${doc.label}.pdf`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -232,7 +232,7 @@ export default function DocViewer() {
                 </span>
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold text-white">
-                    Srinivas RC&apos;s {doc.label}
+                    Srinivas R C&apos;s {doc.label}
                   </h2>
                   <p className={`text-[10px] uppercase tracking-wider ${
                     isLocked ? "text-amber-500/60" : "text-white/40"
@@ -322,14 +322,14 @@ export default function DocViewer() {
                   <span className="hidden text-[11px] text-white/40 sm:inline">
                     Scroll to read · downloads as{" "}
                     <span className="text-white/60">
-                      Srinivas RC&apos;s {doc.label}.pdf
+                      Srinivas R C&apos;s {doc.label}.pdf
                     </span>
                   </span>
                   <button
                     type="button"
                     onClick={download}
                     className="flex items-center gap-2 rounded-lg border border-[rgba(var(--theme-accent-rgb),0.5)] bg-[rgba(var(--theme-accent-rgb),0.12)] px-5 py-2 text-sm font-semibold text-[var(--theme-accent)] transition-all duration-150 hover:bg-[rgba(var(--theme-accent-rgb),0.22)] active:scale-95"
-                    aria-label={`Download Srinivas RC's ${doc.label}`}
+                    aria-label={`Download Srinivas R C's ${doc.label}`}
                   >
                     <Download size={15} strokeWidth={2.2} aria-hidden />
                     Download {doc.label}

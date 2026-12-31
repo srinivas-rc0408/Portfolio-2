@@ -32,7 +32,7 @@ const stackData: StackCategory[] = [
   },
   {
     id: "aiml",
-    title: "AI / ML",
+    title: "AI/ML",
     command: `$ ${skillCommands.ai_ml}`,
     skills: skillsData.ai_ml,
   },

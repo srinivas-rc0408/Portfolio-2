@@ -25,6 +25,8 @@ export interface Project {
    *  "Research" is ongoing investigation; "Coursework" is college work.
    *  This replaces the old "active" badge, which every card claimed. */
   status: "Live" | "Prototype" | "Research" | "Coursework";
+  /** Internal case-study page, when one exists. */
+  caseStudy?: string;
   /** Optional prize badge. The award belongs to whoever won it — for
    *  AquaSentinel that is the RRCE team, not Srinivas. */
   award?: string;
@@ -37,7 +39,7 @@ export const projects: Project[] = [
     name: "Codebase Migration Agent",
     description:
       "Upgrades a Python codebase across a breaking API change, runs the tests in a Docker sandbox and repairs its own mistakes. All 5 benchmark tasks pass with the deterministic corrector; without the repair loop, 3 fail. It handles one migration so far: datetime.utcnow(). B.Tech major project (team), REVA University.",
-    imageUrl: "",
+    imageUrl: "/images/projects/codebase-migration.svg",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/Code-Base-Version-Migration-and-Refactoring-agent",
     tech: ["Python", "LangGraph", "libcst", "networkx", "Docker", "pytest"],
@@ -47,13 +49,14 @@ export const projects: Project[] = [
   {
     name: "comb-llm: I fine-tuned a 3.8B model, then tested whether it helped",
     description:
-      "Fine-tuned Phi-4-mini to turn plain commands into JSON for a terminal agent, on a 4 GB GPU. My test on 41 prompts showed that a JSON schema gave most of the gain: 37/41 with the fine-tune, 36/41 with the base model. I now recommend the simpler setup.",
-    imageUrl: "",
+      "Fine-tuned Phi-4-mini to turn plain commands into JSON for a terminal agent, on a 4 GB GPU. A JSON schema took the base model from 26/41 to 36/41. My fine-tune added one more (37/41), which is not a measurable difference. I now recommend the simpler setup.",
+    imageUrl: "/images/projects/comb-llm.svg",
     liveUrl: "#",
     githubUrl: "", // the code is not public — the card shows no code link
     tech: ["Python", "Phi-4-mini", "QLoRA", "Unsloth", "Ollama", "JSON Schema"],
     tier: "featured",
     status: "Research",
+    caseStudy: "/projects/comb-llm",
   },
   {
     name: "AEGIS",
@@ -93,7 +96,7 @@ export const projects: Project[] = [
     name: "niri voice agent",
     description:
       "Controls a Linux desktop by voice, with all AI running locally. 120 of 136 everyday requests need no AI model. The parts that listen and think cannot open my documents. Uses niri-computer-use for clicks and typing.",
-    imageUrl: "",
+    imageUrl: "/images/projects/niri-voice-agent.png",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/niri-voice-agent",
     tech: ["Python", "Ollama", "sherpa-onnx", "RapidOCR", "GTK 3", "Landlock"],
@@ -106,7 +109,7 @@ export const projects: Project[] = [
     name: "Geo Measure",
     description:
       "Upload a map file and get the true area and length of every feature. Each result is checked by a second method. 122 backend tests, 94% coverage. Hosted on a free tier, so the first load can take a minute.",
-    imageUrl: "",
+    imageUrl: "/images/projects/geo-measure.webp",
     liveUrl: "https://geo-measure.onrender.com",
     githubUrl: "https://github.com/srinivas-rc0408/geospatial-measurement-api",
     tech: ["Python", "FastAPI", "React", "PostgreSQL", "Docker"],
@@ -117,7 +120,7 @@ export const projects: Project[] = [
     name: "ArchAgent",
     description:
       "Turns a building brief into images, a 3D view and an itemised cost estimate in rupees.",
-    imageUrl: "/images/projects/archagent.png",
+    imageUrl: "",
     liveUrl: "https://arch-agent-lovat.vercel.app",
     githubUrl: "https://github.com/srinivas-rc0408/archagent",
     tech: ["React", "TypeScript", "Google Gemini", "Hugging Face FLUX", "Three.js"],
@@ -139,7 +142,7 @@ export const projects: Project[] = [
     name: "Debug.ext",
     description:
       "Chrome extension that catches browser errors, ranks them P0 to P3 and suggests a fix. Uses three AI models through NVIDIA's API.",
-    imageUrl: "/images/projects/debug-ext.png",
+    imageUrl: "",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/Debug.ext",
     tech: ["Chrome Extension", "FastAPI", "Python", "Streamlit", "SQLite"],
@@ -150,7 +153,7 @@ export const projects: Project[] = [
     name: "AI Travel Planner",
     description:
       "College mini project (team). Extends an open-source trip planner by oykuky (github.com/oykuky/Full-Stack-AI-Trip-Planner) with a live map, weather, a mood board and budget pages.",
-    imageUrl: "/images/projects/ai-travel-planner.png",
+    imageUrl: "",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/AI-travel-planner-final",
     tech: ["React", "Vite", "Google Gemini", "Firebase", "Leaflet"],
@@ -161,7 +164,7 @@ export const projects: Project[] = [
     name: "Bangalore Smart-Toll System",
     description:
       "Calculates tolls by vehicle type, stores transactions and exports PDF reports for admins.",
-    imageUrl: "/images/projects/toll-check.png",
+    imageUrl: "",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/Toll-Check-",
     tech: ["React", "TypeScript", "Express", "MongoDB"],
@@ -172,7 +175,7 @@ export const projects: Project[] = [
     name: "Flappy Duck",
     description:
       "A browser game with an autopilot that plays by itself using a PID controller.",
-    imageUrl: "/images/projects/flappy-duck.png",
+    imageUrl: "",
     liveUrl: "#",
     githubUrl: "https://github.com/srinivas-rc0408/Flappy-Duck--AI-mode",
     tech: ["JavaScript", "Canvas", "PID Control"],
@@ -286,6 +289,9 @@ export const skills: SkillsCategory = {
     "Pandas",
     "NumPy",
     "MLOps",
+    "QLoRA fine-tuning",
+    "JSON-schema constrained output",
+    "LLM evaluation",
   ],
   frameworks: [
     "FastAPI",
@@ -332,7 +338,6 @@ export const skillCommands: Record<keyof SkillsCategory, string> = {
 // ---------------------------------------------------------------------------
 
 export const CONTACT_EMAIL = "srinivasrc0408@gmail.com";
-export const CONTACT_PHONE = "+91 72049 54568";
 export const CONTACT_LOCATION = "Bengaluru, Karnataka, India";
 export const RESUME_URL = "/srinivas-rc-resume.pdf";
 

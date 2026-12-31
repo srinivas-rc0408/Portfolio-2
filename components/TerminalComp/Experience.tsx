@@ -153,12 +153,12 @@ const Experience: React.FC = () => {
                       <li>
                         Built an AI platform that turns text design briefs into
                         3D renders, panoramic views and itemised cost estimates
-                        through a 4-stage Google Gemini prompt-chaining pipeline.
+                        through a Google Gemini prompt chain.
                       </li>
                       <li>
                         Combined two AI models — Gemini for design reasoning and
                         Hugging Face FLUX for images — with an interactive
-                        Three.js 3D viewer, plus Supabase login and storage.
+                        Three.js 3D viewer.
                       </li>
                       <li>
                         Fixed inaccurate cost estimates (LLM hallucinations)

@@ -12,7 +12,7 @@ interface TerminalLoaderProps {
  * theme accent, contrast-guarded). Flat chrome — no glow.
  */
 export const TerminalLoader: React.FC<TerminalLoaderProps> = ({
-  text = "Compiling Profile: Srinivas RC...",
+  text = "Compiling Profile: Srinivas R C...",
   className = "",
 }) => {
   return (

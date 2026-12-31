@@ -29,7 +29,7 @@ export async function GET() {
     "",
     `Site: ${SITE_URL}`,
     `Author: ${SITE_NAME}`,
-    "Title: AI / ML Engineer Portfolio",
+    "Title: AI/ML Engineer Portfolio",
     "Summary: Portfolio covering AI engineering projects, skills, and contact details.",
     "User-agent: *",
     "Allow: /",

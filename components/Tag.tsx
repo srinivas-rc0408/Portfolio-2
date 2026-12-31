@@ -31,12 +31,12 @@ import { openDoc } from "@/components/DocViewer";
 import { socialIcons } from "@/components/ui/SocialIcons";
 import { showToast } from "@/components/Toast";
 
-/** Direct download with a branded filename ("Srinivas RC's Resume.pdf"). */
+/** Direct download with a branded filename ("Srinivas R C's Resume.pdf"). */
 function downloadDoc(url: string, label: string): void {
   track("document_downloaded", { document: label });
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Srinivas RC's ${label}.pdf`;
+  a.download = `Srinivas R C's ${label}.pdf`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -73,12 +73,12 @@ const BrandMark: React.FC = () => (
       <span className="text-[var(--theme-accent)]">.</span>RC
     </span>
 
-    {/* Tooltip: Srinivas RC's Portfolio */}
+    {/* Tooltip: Srinivas R C's Portfolio */}
     <span
       role="tooltip"
       className="pointer-events-none absolute left-0 top-full z-30 mt-2 w-max translate-y-1 rounded-md border border-[var(--border)] bg-black/85 px-3 py-1.5 font-mono text-xs text-[var(--text)] opacity-0 backdrop-blur-md transition-all duration-150 ease-out group-hover/logo:translate-y-0 group-hover/logo:opacity-100"
     >
-      Srinivas RC&apos;s Portfolio
+      Srinivas R C&apos;s Portfolio
     </span>
   </div>
 );
@@ -510,7 +510,7 @@ export default function Tag() {
         type="button"
         onClick={() => execInTerminal("focus")}
         whileTap={{ scale: 0.98 }}
-        aria-label="Current focus: Personal AI Agent — open the full board"
+        aria-label="Current focus: comb-llm and Hornet — open the full board"
         title="What I'm building right now"
         className="group/focus mx-auto mt-4 flex w-full max-w-[280px] min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-[rgba(var(--accent-rgb),0.28)] bg-gradient-to-b from-[rgba(var(--accent-rgb),0.08)] to-transparent px-3 py-2 text-left transition-all duration-200 ease-out hover:border-white/20 hover:bg-zinc-800/60 active:scale-[0.98]"
       >
@@ -523,7 +523,7 @@ export default function Tag() {
             currently building
           </span>
           <span className="block truncate font-mono text-[13px] font-semibold text-[var(--text)]">
-            Personal AI Agent
+            comb-llm and Hornet
           </span>
         </span>
         <span

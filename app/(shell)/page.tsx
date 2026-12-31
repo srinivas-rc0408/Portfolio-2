@@ -12,10 +12,10 @@ export default function Home() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Srinivas RC",
-    jobTitle: "AI / ML Engineer",
+    name: "Srinivas R C",
+    jobTitle: "AI/ML Engineer",
     description:
-      "AI / ML Engineer building web applications powered by Large Language Models and agentic systems",
+      "AI/ML Engineer building web applications powered by Large Language Models and agentic systems",
     image: OG_IMAGE_URL,
     email: CONTACT_EMAIL,
     address: {

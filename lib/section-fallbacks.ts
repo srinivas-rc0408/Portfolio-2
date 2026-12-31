@@ -118,7 +118,7 @@ export const EXPERIENCE: SectionEntry[] = [
   {
     title: "Independent AI/ML Engineering — Self-Directed Projects",
     description:
-      "Design, build, and ship full-stack AI products end to end — from a 4-stage Gemini prompt-chaining platform (ArchAgent) to a codebase migration agent and LLM-powered web apps, plus AEGIS, built with Team Alpha for Smart India Hackathon 2026. Work across Google Gemini, Hugging Face, FastAPI, PostgreSQL (Neon), Docker and Ollama, and keep exploring the open-source ecosystem on GitHub. Open to AI/ML internships and placements.",
+      "Design, build, and ship full-stack AI products end to end — from a Gemini prompt-chaining platform (ArchAgent) to a codebase migration agent and LLM-powered web apps, plus AEGIS, built with Team Alpha for Smart India Hackathon 2026. Work across Google Gemini, Hugging Face, FastAPI, PostgreSQL (Neon), Docker and Ollama, and keep exploring the open-source ecosystem on GitHub. Open to AI/ML internships and placements.",
     date: "Self-directed · 2025 – Present",
   },
   {

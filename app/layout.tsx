@@ -52,14 +52,14 @@ export const metadata: Metadata = {
     apple: "/images/logo.jpg",
   },
   title: {
-    default: "Srinivas RC | AI & ML Engineer",
+    default: "Srinivas R C | AI & ML Engineer",
     template: `%s | ${SITE_NAME}`,
   },
   description:
     "AI/ML Engineer in Bengaluru. I build AI agents that run on small, local hardware, and I test whether they actually work — an offline refinery assistant, a codebase migration agent, and a fine-tune measured against its own base model.",
   keywords: [
     "AI Engineer",
-    "AI / ML Engineer",
+    "AI/ML Engineer",
     "AI Engineer Bengaluru",
     "AI Engineer India",
     "Machine Learning",
@@ -82,17 +82,17 @@ export const metadata: Metadata = {
     telephone: true,
   },
   openGraph: {
-    title: "Srinivas RC | AI / ML Engineer",
+    title: "Srinivas R C | AI/ML Engineer",
     description:
       "AI/ML Engineer in Bengaluru. I build AI agents that run on small, local hardware, and I test whether they actually work — an offline refinery assistant, a codebase migration agent, and a fine-tune measured against its own base model.",
     url: "https://srinivas-rc.is-a.dev",
-    siteName: "Srinivas RC Portfolio",
+    siteName: "Srinivas R C Portfolio",
     images: [
       {
         url: DEFAULT_OG_IMAGE, // static /public asset, immutable-cached
         width: 1200,
         height: 630,
-        alt: "Srinivas RC — AI / ML Engineer",
+        alt: "Srinivas R C — AI/ML Engineer",
       },
     ],
     locale: "en_US",
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Srinivas RC | AI / ML Engineer",
+    title: "Srinivas R C | AI/ML Engineer",
     description:
       "AI/ML Engineer in Bengaluru. I build AI agents that run on small, local hardware, and I test whether they actually work — an offline refinery assistant, a codebase migration agent, and a fine-tune measured against its own base model.",
     images: [DEFAULT_OG_IMAGE], // static /public asset, immutable-cached

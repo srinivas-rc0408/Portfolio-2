@@ -147,7 +147,7 @@ export default function FeedbackWidget() {
               armIdleTimer();
             }}
             aria-label="Send feedback"
-            className="group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-4 z-40 flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-black/80 px-4 py-2.5 font-mono text-xs font-medium text-[var(--text-secondary)] shadow-lg shadow-black/40 backdrop-blur-xl transition-colors duration-150 ease-out hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 [[data-modal-open]_&]:hidden min-[1025px]:left-[calc(30%+1rem)] landscape:max-[1024px]:left-[calc(34%+1rem)]"
+            className="group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom)+var(--status-footer-h,0px))] left-4 z-40 max-[480px]:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-black/80 px-4 py-2.5 font-mono text-xs font-medium text-[var(--text-secondary)] shadow-lg shadow-black/40 backdrop-blur-xl transition-colors duration-150 ease-out hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 [[data-modal-open]_&]:hidden min-[1025px]:left-[calc(30%+1rem)] landscape:max-[1024px]:left-[calc(34%+1rem)]"
           >
             <MessageSquare
               size={15}

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: `Experience of ${SITE_NAME}: AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha, Aug-Nov 2026), Core Member and Head of Media at the Yantra IoT Club (REVA University), plus self-directed work on offline-first LLM and agentic AI systems — a codebase migration agent, comb-llm and AEGIS. Open to AI/ML and SDE internships and 2027 roles.`,
   keywords: [
     `${SITE_NAME} Experience`,
-    "AI / ML Engineer",
+    "AI/ML Engineer",
     "AI Engineer Bengaluru",
     "Agentic Systems",
     "Autonomous AI Agent",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — AI / ML Engineer experience`,
+        alt: `${SITE_NAME} — AI/ML Engineer experience`,
         type: "image/jpeg",
       },
     ],
@@ -85,7 +85,7 @@ function buildStructuredData() {
     url: SITE_URL,
     mainEntityOfPage: `${SITE_URL}/experience`,
     image: OG_IMAGE_URL,
-    jobTitle: "AI / ML Engineer",
+    jobTitle: "AI/ML Engineer",
     seeks: {
       "@type": "Demand",
       name: "AI Engineering internships and university placements",
@@ -219,20 +219,79 @@ export default function Experience() {
               </header>
 
               {/* ArchAgent */}
+              {/* Codebase migration agent — the B.Tech major project */}
+              <section aria-labelledby="migration-heading">
+                <h3 id="migration-heading">
+                  Codebase Migration Agent · B.Tech major project (team) · Aug
+                  2026 – present
+                </h3>
+                <ul itemProp="description">
+                  <li>
+                    Upgrades a Python codebase across a breaking API change,
+                    runs the tests in a Docker sandbox and repairs its own
+                    mistakes before reporting a verdict.
+                  </li>
+                  <li>
+                    All 5 benchmark tasks pass with the deterministic corrector;
+                    without the repair loop, 3 fail. One migration so far:
+                    <code> datetime.utcnow()</code>.
+                  </li>
+                </ul>
+              </section>
+
+              {/* comb-llm — the fine-tune and its ablation */}
+              <section aria-labelledby="comb-heading">
+                <h3 id="comb-heading">
+                  comb-llm — fine-tuning a 3.8B model, then testing whether it
+                  helped · 2026
+                </h3>
+                <ul itemProp="description">
+                  <li>
+                    Fine-tuned Phi-4-mini to turn plain commands into JSON for a
+                    terminal agent, running offline on a 4 GB GPU.
+                  </li>
+                  <li>
+                    Tested it against its own base model on 41 prompts. A JSON
+                    schema took the base model from 26/41 to 36/41; the
+                    fine-tune added one more (37/41), which is not a measurable
+                    difference. The simpler setup is the one I now recommend.
+                  </li>
+                </ul>
+              </section>
+
+              {/* AEGIS — Smart India Hackathon 2026 */}
+              <section aria-labelledby="aegis-heading">
+                <h3 id="aegis-heading">
+                  AEGIS — offline assistant for refinery safety documents · Sep
+                  2026
+                </h3>
+                <ul itemProp="description">
+                  <li>
+                    Answers an operator&apos;s questions from plant safety
+                    documents with no internet, on a 4 GB laptop GPU. Safety
+                    limits are checked by code, not by the model.
+                  </li>
+                  <li>
+                    A hackathon prototype, built with Team Alpha for Smart India
+                    Hackathon 2026. Not deployed anywhere.
+                  </li>
+                </ul>
+              </section>
+
               <section aria-labelledby="archagent-heading">
                 <h3 id="archagent-heading">
                   ArchAgent — AI Architectural Design Platform · Apr – Jun 2026
                 </h3>
                 <ul itemProp="description">
                   <li>
-                    Built an AI platform that turns text design briefs into 3D
-                    renders, panoramic views and itemised cost estimates through
-                    a 4-stage Google Gemini prompt-chaining pipeline.
+                    Built an AI platform that turns a text design brief into
+                    3D renders, panoramic views and an itemised cost estimate in
+                    rupees, using a Google Gemini prompt chain.
                   </li>
                   <li>
                     Combined two AI models — Gemini for design reasoning and
                     Hugging Face FLUX for images — with an interactive Three.js
-                    3D viewer, plus Supabase login and project storage.
+                    3D viewer.
                   </li>
                   <li>
                     Fixed inaccurate cost estimates (LLM hallucinations) using
@@ -274,7 +333,7 @@ export default function Experience() {
               <header>
                 <h2 id="yantra-heading">Core Member &amp; Head of Media</h2>
                 <p>
-                  <strong>Yantra IoT Club, REVA University · 2025</strong> ·
+                  <strong>Yantra IoT Club, REVA University · 2024 – 2025</strong> ·
                   Bengaluru, Karnataka, India
                 </p>
               </header>

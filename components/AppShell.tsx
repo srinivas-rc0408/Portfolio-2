@@ -65,7 +65,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="main-content-area">
           <section
             className="identity-pane"
-            aria-label="Developer identity — Srinivas RC"
+            aria-label="Developer identity — Srinivas R C"
             data-xray="<IdentityPane>"
           >
             <Tag />

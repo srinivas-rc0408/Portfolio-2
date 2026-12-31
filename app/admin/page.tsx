@@ -960,7 +960,7 @@ function Workspace({ section }: { section: CmsSection }) {
       const label = SECTION_LABELS[section];
       const existing = draft.find((i) => i._status !== "deleted");
       const base = {
-        title: `Srinivas RC — ${label} (PDF)`,
+        title: `Srinivas R C — ${label} (PDF)`,
         description:
           existing?.description ||
           `AI/ML Engineer ${label.toLowerCase()}: skills, projects, certifications, education.`,
