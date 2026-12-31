@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SITE_URL, OG_IMAGE_URL } from "@/lib/seo-config";
 import { jsonLd } from "@/lib/jsonld";
 import { CONTACT_EMAIL } from "@/lib/portfolio-data";
@@ -8,6 +9,12 @@ import HomeTerminal from "@/components/HomeTerminal";
  * for crawlers, and no client "script tag in a component" warning). The
  * interactive terminal is a client child (HomeTerminal).
  */
+// Each route declares its own canonical; the root layout no longer sets a
+// default one, which every page used to inherit on top of its own.
+export const metadata: Metadata = {
+  alternates: { canonical: SITE_URL },
+};
+
 export default function Home() {
   const personSchema = {
     "@context": "https://schema.org",

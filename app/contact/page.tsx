@@ -341,7 +341,6 @@ export default function Contact() {
             {/* Status message */}
             <div>
               <p>
-                <span>&gt;</span> Contact
               </p>
               <p>
                 Ready to collaborate on innovative projects and opportunities.
@@ -446,8 +445,7 @@ export default function Contact() {
               <div>
                 <div>
                   <span>✓ Available for collaboration</span>
-                </div>
-                <div>
+                  <span aria-hidden="true"> · </span>
                   <span>Online</span>
                 </div>
               </div>

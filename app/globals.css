@@ -912,10 +912,15 @@ body.xray-mode [data-xray]::before {
   padding: 1.5rem 0 2.5rem;
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
-  font-size: 0.8125rem;
+  /* --measure is in ch, which is relative to THIS element's font-size. A
+     smaller font here made the same 70ch resolve ~19% narrower than the
+     content above it, so the footer never lined up. Keep the element at the
+     body size and shrink only the text inside it. */
+  font-size: 1rem;
 }
 .page-foot p {
   margin: 0;
+  font-size: 0.8125rem;
 }
 
 /* "$ Heading" prompt rows — the pages emit <div><span>$</span><h2>…</h2></div>.
@@ -1177,7 +1182,9 @@ body.xray-mode [data-xray]::before {
 }
 .case-study .cs-scroll th,
 .case-study .cs-scroll td {
-  padding: 0.6rem 1rem;
+  /* explicit left padding: the /projects table rule sets padding-left:0 and
+     was winning here, so the first column sat flush against the edge */
+  padding: 0.6rem 1rem 0.6rem 12px;
   text-align: left;
   vertical-align: top;
   border-bottom: 1px solid var(--border);
@@ -1211,6 +1218,16 @@ body.xray-mode [data-xray]::before {
 }
 .page-foot p {
   text-align: left;
+}
+
+/* A2 — the page title carries a leading glyph; centre it on the same line. */
+.page-main h1:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.page-main h1 > svg {
+  flex: none;
 }
 
 /* Every focusable element keeps a visible ring (6.7). */

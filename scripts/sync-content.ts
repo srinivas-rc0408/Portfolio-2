@@ -106,12 +106,12 @@ const PROJECT_SECTIONS = new Set(["projects"]);
 // site matches each row back to lib/portfolio-data.ts by title for the rest.
 const FEATURED = new Set(projects.filter((p) => p.tier === "featured").map((p) => p.name));
 
-interface Row { id: string; section: string; title: string; link: string | null; image_url: string | null; is_private: boolean; }
+interface Row { id: string; section: string; title: string; description: string | null; link: string | null; github_url: string | null; date: string | null; tech: unknown; image_url: string | null; is_private: boolean; sort_order: number | null; }
 
 async function main() {
   console.log(`\n=== content sync ${DRY ? "(DRY RUN — no changes)" : "(APPLY)"} ===\n`);
 
-  const current = (await sql`SELECT id, section, title, link, image_url, is_private FROM cms_entry`) as Row[];
+  const current = (await sql`SELECT id, section, title, description, link, github_url, date, tech, image_url, is_private, sort_order FROM cms_entry`) as Row[];
   const key = (s: string, t: string) => `${s}${t}`;
   const byKey = new Map<string, Row>();
   for (const r of current) byKey.set(key(r.section, r.title), r);
@@ -141,7 +141,26 @@ async function main() {
       const existing = byKey.get(key(section, e.title));
       const isProj = PROJECT_SECTIONS.has(section);
       if (existing) {
-        if (isProj) {
+        // Only send a row that genuinely differs. Emitting every UPDATE
+        // unconditionally meant a second dry run still listed every row, so
+        // the plan could never reach zero and told you nothing.
+        const same = (a: unknown, b: unknown) =>
+          JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+        const techNow = typeof existing.tech === "string" ? JSON.parse(existing.tech) : existing.tech;
+        const differs = isProj
+          ? !same(existing.description, e.description) ||
+            !same(existing.link, e.link) ||
+            !same(existing.github_url, e.githubUrl) ||
+            !same(techNow, e.tech) ||
+            !same(existing.image_url ?? "", e.imageUrl ?? "") ||
+            existing.sort_order !== i
+          : !same(existing.description, e.description) ||
+            !same(existing.link, e.link) ||
+            !same(existing.date, e.date) ||
+            existing.sort_order !== i;
+        if (!differs) {
+          // identical already — nothing to do
+        } else if (isProj) {
           plan.update.push(`${section}: "${e.title}"`);
           queries.push(sql`UPDATE cms_entry SET description = ${e.description}, link = ${e.link}, github_url = ${e.githubUrl}, tech = ${JSON.stringify(e.tech)}::jsonb, image_url = ${e.imageUrl}, sort_order = ${i}, updated_at = now() WHERE section = ${section} AND title = ${e.title}`);
         } else {
@@ -177,11 +196,15 @@ async function main() {
   }
 
   // 3c) Featured flag from the tier in portfolio-data.
-  for (const name of FEATURED) {
-    plan.other.push(`starred: projects "${name}"`);
-    queries.push(sql`UPDATE cms_entry SET starred = true, updated_at = now() WHERE section = 'projects' AND title = ${name}`);
+  const starNow = (await sql`SELECT title, starred FROM cms_entry WHERE section='projects'`) as { title: string; starred: boolean }[];
+  const wrongStar = starNow.filter((r) => r.starred !== FEATURED.has(r.title));
+  for (const r of wrongStar) {
+    plan.other.push(`starred: projects "${r.title}" -> ${!r.starred}`);
   }
-  queries.push(sql`UPDATE cms_entry SET starred = false, updated_at = now() WHERE section = 'projects' AND title <> ALL(${[...FEATURED]}::text[])`);
+  if (wrongStar.length) {
+    queries.push(sql`UPDATE cms_entry SET starred = true, updated_at = now() WHERE section = 'projects' AND title = ANY(${[...FEATURED]}::text[])`);
+    queries.push(sql`UPDATE cms_entry SET starred = false, updated_at = now() WHERE section = 'projects' AND title <> ALL(${[...FEATURED]}::text[])`);
+  }
 
   // 4) Resume / CV links — SKIPPED: the resume is being revised by hand. — repoint public rows to the static PDF (a stale admin
   //    upload stored a data: URL that overrides the new file via docUrl()).
