@@ -49,8 +49,8 @@ export const projects: Project[] = [
   {
     name: "comb-llm: I fine-tuned a 3.8B model, then tested whether it helped",
     description:
-      "Fine-tuned Phi-4-mini to turn plain commands into JSON for a terminal agent, on a 4 GB GPU. My test on 41 prompts showed that a JSON schema gave most of the gain: 37/41 with the fine-tune, 36/41 with the base model. I now recommend the simpler setup.",
-    imageUrl: "",
+      "Fine-tuned Phi-4-mini to turn plain commands into JSON for a terminal agent, on a 4 GB GPU. A JSON schema took the base model from 26/41 to 36/41. My fine-tune added one more (37/41), which is not a measurable difference. I now recommend the simpler setup.",
+    imageUrl: "/images/projects/comb-llm.svg",
     liveUrl: "#",
     githubUrl: "", // the code is not public — the card shows no code link
     tech: ["Python", "Phi-4-mini", "QLoRA", "Unsloth", "Ollama", "JSON Schema"],
@@ -289,6 +289,9 @@ export const skills: SkillsCategory = {
     "Pandas",
     "NumPy",
     "MLOps",
+    "QLoRA fine-tuning",
+    "JSON-schema constrained output",
+    "LLM evaluation",
   ],
   frameworks: [
     "FastAPI",
@@ -335,7 +338,6 @@ export const skillCommands: Record<keyof SkillsCategory, string> = {
 // ---------------------------------------------------------------------------
 
 export const CONTACT_EMAIL = "srinivasrc0408@gmail.com";
-export const CONTACT_PHONE = "+91 72049 54568";
 export const CONTACT_LOCATION = "Bengaluru, Karnataka, India";
 export const RESUME_URL = "/srinivas-rc-resume.pdf";
 

@@ -479,11 +479,11 @@ export default async function Projects() {
         <div lang="en">
           {/* Header */}
           <header>
-            <TerminalIcon />
             <h1 id="projects-heading" itemProp="name">
+              <TerminalIcon />
               Projects
             </h1>
-            <span>{projectsData.length} repos</span>
+            <span>{projectsData.length} projects</span>
           </header>
 
           {/* Featured */}
@@ -553,15 +553,6 @@ export default async function Projects() {
           </section>
           )}
 
-          {/* Summary footer */}
-          <footer>
-            <div>
-              <span>Total projects: {projectsData.length}</span>
-              <div>
-                <div></div>
-              </div>
-            </div>
-          </footer>
         </div>
       </section>
       </PageShell>

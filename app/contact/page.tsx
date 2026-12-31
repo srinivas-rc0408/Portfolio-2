@@ -341,7 +341,7 @@ export default function Contact() {
             {/* Status message */}
             <div>
               <p>
-                <span>&gt;</span> Establishing secure connection...
+                <span>&gt;</span> Contact
               </p>
               <p>
                 Ready to collaborate on innovative projects and opportunities.
@@ -408,7 +408,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p>RESUME</p>
-                      <p>Download CV</p>
+                      <p>Download PDF</p>
                     </div>
                   </div>
                 </a>

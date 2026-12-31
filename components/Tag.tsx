@@ -510,7 +510,7 @@ export default function Tag() {
         type="button"
         onClick={() => execInTerminal("focus")}
         whileTap={{ scale: 0.98 }}
-        aria-label="Current focus: Personal AI Agent — open the full board"
+        aria-label="Current focus: comb-llm and Hornet — open the full board"
         title="What I'm building right now"
         className="group/focus mx-auto mt-4 flex w-full max-w-[280px] min-h-[44px] cursor-pointer items-center gap-2.5 rounded-xl border border-[rgba(var(--accent-rgb),0.28)] bg-gradient-to-b from-[rgba(var(--accent-rgb),0.08)] to-transparent px-3 py-2 text-left transition-all duration-200 ease-out hover:border-white/20 hover:bg-zinc-800/60 active:scale-[0.98]"
       >

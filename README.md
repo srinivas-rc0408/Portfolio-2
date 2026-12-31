@@ -14,10 +14,10 @@ _Based on an MIT-licensed template by Anup Pradhan. The CMS, Jerry, the admin pa
 
 ## ✨ What visitors get
 
-- **Cinematic boot sequence** — a lightning-bolt logo traced in the site's theme color, then a terminal typing `Compiling Profile: Srinivas RC...` — 3.0 seconds, every reload.
+- **Cinematic boot sequence** — a lightning-bolt logo traced in the site's theme color, then a terminal typing `Compiling Profile: Srinivas R C...` — 3.0 seconds, every reload.
 - **A real terminal** — `help`, `about`, `projects`, `skills`, `cd <section>`, tab completion, command history, easter-egg commands, even a playable game (`play archman`).
 - **Jerry, the AI assistant** — type `jerry` for a floating glassmorphism chat. Jerry answers questions about Srinivas from a resume-grounded knowledge base, summarizes projects/skills/experience, opens the resume viewer on request, and streams answers token-by-token from an edge runtime.
-- **In-page document viewer** — resume, CV and certificates open in a frosted-glass popup with a branded download (`Srinivas RC's Resume.pdf`).
+- **In-page document viewer** — resume, CV and certificates open in a frosted-glass popup with a branded download (`Srinivas R C's Resume.pdf`).
 - **Details everywhere** — glossy R·G·B window dots, theme-accent scrollbars that auto-hide, a slide-up left-panel footer with social links, a floating Quote of the Day, and buttery framer-motion transitions throughout.
 
 ## 🛠️ Admin panel (`/admin`)

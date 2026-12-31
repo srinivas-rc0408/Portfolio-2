@@ -251,10 +251,10 @@ export default function Experience() {
                     terminal agent, running offline on a 4 GB GPU.
                   </li>
                   <li>
-                    Tested it against its own base model on 41 prompts: a JSON
-                    schema gave most of the gain (37/41 with the fine-tune,
-                    36/41 without it), so the simpler setup is the one I now
-                    recommend.
+                    Tested it against its own base model on 41 prompts. A JSON
+                    schema took the base model from 26/41 to 36/41; the
+                    fine-tune added one more (37/41), which is not a measurable
+                    difference. The simpler setup is the one I now recommend.
                   </li>
                 </ul>
               </section>

@@ -1150,6 +1150,69 @@ body.xray-mode [data-xray]::before {
   gap: 0.45rem;
 }
 
+/* A8 — Tailwind's preflight removes list markers, so every <ul> on these
+   pages rendered as unindented plain lines. Put the bullets back. */
+.page-main ul {
+  list-style: disc outside;
+}
+.page-main ol {
+  list-style: decimal outside;
+}
+.page-main ul ul {
+  list-style: circle outside;
+}
+
+/* A7 — case-study table: the last column was clipped at 360px and the cells
+   had no inner padding. Give the scroller a real overflow, pad every cell,
+   and separate the caption from the table that follows it. */
+.case-study .cs-scroll {
+  margin-top: 1rem;
+}
+.case-study .cs-figure + .cs-scroll {
+  margin-top: 1.25rem;
+}
+.case-study .cs-scroll table {
+  min-width: 38rem;
+  border-collapse: collapse;
+}
+.case-study .cs-scroll th,
+.case-study .cs-scroll td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.case-study .cs-scroll th[scope="row"] {
+  white-space: normal;
+  min-width: 15rem;
+}
+.case-study .cs-scroll thead th {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+/* A10 — the availability line was split across two block divs. */
+.page-shell[data-page="/contact"] .page-main footer > div,
+.page-shell[data-page="/contact"] .page-main section > footer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+/* A12 — nav, content and footer must share one measure and one gutter. */
+.page-nav,
+.page-main,
+.page-foot {
+  width: min(100% - 2rem, var(--measure));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.page-foot p {
+  text-align: left;
+}
+
 /* Every focusable element keeps a visible ring (6.7). */
 .page-shell a:focus-visible {
   outline: 2px solid var(--theme-accent);

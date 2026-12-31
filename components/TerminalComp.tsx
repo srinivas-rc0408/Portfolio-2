@@ -322,7 +322,7 @@ const Highlights: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) =>
         },
         {
           name: "comb-llm",
-          result: "a JSON schema, not the fine-tune, gave most of the gain (37/41 vs 36/41)",
+          result: "a JSON schema took the base model 26/41 → 36/41; the fine-tune added one more",
         },
         {
           name: "AEGIS",
@@ -584,6 +584,9 @@ const Welcome: React.FC = () => {
               }
             />
           </OutputLine>
+          {/* A11 — a blank line so the Jerry hint reads as its own prompt
+              rather than running straight on from the highlights. */}
+          <OutputLine>&nbsp;</OutputLine>
           <OutputLine>
             <JerryHint />
           </OutputLine>

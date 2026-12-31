@@ -135,7 +135,9 @@ const BrainIcon = () => (
     viewBox="0 0 24 24"
     aria-hidden="true"
   >
-    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+    {/* CPU / chip — the previous path was a map pin, which said nothing
+        about AI or ML. */}
+    <path d="M9 2h2v3h2V2h2v3h1a3 3 0 0 1 3 3v1h3v2h-3v2h3v2h-3v1a3 3 0 0 1-3 3h-1v3h-2v-3h-2v3H9v-3H8a3 3 0 0 1-3-3v-1H2v-2h3v-2H2V9h3V8a3 3 0 0 1 3-3h1V2Zm-1 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H8Zm1 2h6v6H9V9Z" />
   </svg>
 );
 
@@ -245,7 +247,7 @@ const TerminalWindow = ({
       <div>
         {/* Command line */}
         <div>
-          <span>$</span>
+          <span>$</span>{" "}
           <span>{command}</span>
         </div>
 
@@ -289,7 +291,7 @@ export default function Skills() {
     },
     {
       key: "ai_ml",
-      title: "AI / ML",
+      title: "AI/ML",
       icon: <BrainIcon />,
       skills: skillsData.ai_ml,
     },

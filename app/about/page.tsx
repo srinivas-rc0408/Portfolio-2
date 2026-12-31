@@ -271,7 +271,7 @@ export default function About() {
             <section id="about-section" aria-labelledby="about-heading">
               <div>
                 <span>$</span>
-                <h2 id="about-heading">About Me</h2>
+                <h2 id="about-heading">Who I am</h2>
               </div>
 
               <div>
@@ -325,17 +325,14 @@ export default function About() {
                     <h3 id="reva-heading" itemProp="name">
                       REVA University
                     </h3>
-                    <time itemProp="temporalCoverage">Present</time>
+                    <time itemProp="temporalCoverage">2023 – 2027</time>
                   </div>
                   <p itemProp="description">
-                    Pursuing Bachelor of Technology in Artificial Intelligence
-                    &amp; Machine Learning.
-                  </p>
-                  <div>
                     <span itemProp="credentialCategory">
-                      B.Tech — Artificial Intelligence &amp; Machine Learning
+                      B.Tech, Artificial Intelligence and Machine Learning
                     </span>
-                  </div>
+                    , REVA University, 2023 – 2027, CGPA 8.0/10.
+                  </p>
                 </article>
               </div>
             </section>
