@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `About Me | ${SITE_TAGLINE}`,
   description:
-    "AI/ML engineering student (B.Tech, REVA University, 2027) and AI Engineer Intern at IIT Ropar's VLED Lab. Builds offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama — and daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
+    "AI/ML engineering student (B.Tech, REVA University, 2027), previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026). Builds offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama — and daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
   keywords: [
     "AI Engineer",
     "AI / ML Engineer",
@@ -129,7 +129,7 @@ const structuredData = {
   email: `mailto:${CONTACT_EMAIL}`,
   jobTitle: "AI / ML Engineer",
   description:
-    "AI/ML engineer and AI Engineer Intern at IIT Ropar's VLED Lab, building offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama. Daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
+    "AI/ML engineer, previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), building offline-first LLM systems — LangGraph agents, hybrid RAG, and local models through Ollama. Daily-drives Arch Linux and CachyOS. Based in Bengaluru, India.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bengaluru",
@@ -278,7 +278,7 @@ export default function About() {
                 <p>
                   I am a B.Tech Artificial Intelligence &amp; Machine Learning
                   undergraduate and an{" "}
-                  <strong>AI Engineer Intern at IIT Ropar&apos;s VLED Lab</strong>.
+                  previously an <strong>AI Engineer Intern at IIT Ropar&apos;s VLED Lab</strong> (Aug&nbsp;–&nbsp;Nov 2026).
                   I build offline-first systems powered by{" "}
                   <strong>Large Language Models (LLMs)</strong> and{" "}
                   <strong>agentic workflows</strong> — LangGraph agents, hybrid

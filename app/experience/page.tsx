@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Experience | Independent AI Project Work · Open to Placements",
     description:
-      "AI Engineer Intern at IIT Ropar's VLED Lab plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
+      "Previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
     type: "profile",
     url: `${SITE_URL}/experience`,
     siteName: `${SITE_NAME} - Developer Portfolio`,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Experience | Independent AI Project Work · Open to Placements",
     description:
-      "AI Engineer Intern at IIT Ropar's VLED Lab plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
+      "Previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
     images: [OG_IMAGE_URL],
   },
   robots: {
