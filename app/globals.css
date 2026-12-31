@@ -1195,7 +1195,7 @@ body.xray-mode [data-xray]::before {
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
-".page-shell[data-page="/projects"] .case-study .cs-scroll th[scope="row"],
+.page-shell[data-page="/projects"] .case-study .cs-scroll th[scope="row"],
 .case-study .cs-scroll th[scope="row"] {
   white-space: normal;
   min-width: 15rem;
