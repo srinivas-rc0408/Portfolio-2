@@ -331,7 +331,7 @@ export default function About() {
                     <span itemProp="credentialCategory">
                       B.Tech, Artificial Intelligence and Machine Learning
                     </span>
-                    , REVA University, 2023 – 2027, CGPA 8.0/10.
+                    , REVA University. CGPA 8.0/10.
                   </p>
                 </article>
               </div>
