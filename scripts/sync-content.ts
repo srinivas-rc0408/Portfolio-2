@@ -196,6 +196,16 @@ async function main() {
   plan.other.push("resume / cv rows: NOT TOUCHED (by request)");
 
   // 5) About summary in settings.
+  // Display name and job title live in site_setting, so the home page showed
+  // "Srinivas RC" / "AI / ML Engineer" no matter what the code said.
+  const [{ display_name: curName, title: curTitle } = { display_name: null, title: null }] =
+    (await sql`SELECT display_name, title FROM site_setting WHERE id = 1`) as { display_name: string | null; title: string | null }[];
+  if (curName !== "Srinivas R C" || curTitle !== "AI/ML Engineer") {
+    plan.other.push(`settings.display_name/title -> "Srinivas R C" / "AI/ML Engineer"`);
+    queries.push(sql`UPDATE site_setting SET display_name = 'Srinivas R C', title = 'AI/ML Engineer', updated_at = now() WHERE id = 1`);
+  } else {
+    plan.other.push("settings.display_name/title already current");
+  }
   const [{ summary: curSummary } = { summary: null }] = (await sql`SELECT summary FROM site_setting WHERE id = 1`) as { summary: string | null }[];
   if (curSummary !== DEFAULT_SUMMARY) {
     plan.other.push(`settings.summary -> updated`);

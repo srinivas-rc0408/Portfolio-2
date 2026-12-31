@@ -7,7 +7,7 @@ export const revalidate = 86400;
 
 const TITLE = "I fine-tuned a 3.8B model. Then I tested whether it helped.";
 const SUMMARY =
-  "I fine-tuned Phi-4-mini to turn plain commands into JSON plans for a terminal agent. My ablation showed that a JSON schema, not the fine-tune, gave most of the gain. I wrote the result up and now recommend the simpler setup.";
+  "I fine-tuned Phi-4-mini to turn plain commands into JSON plans for a terminal agent. A JSON schema took the base model from 26/41 to 36/41. My fine-tune added one more (37/41), which is not a measurable difference. I wrote the result up and now recommend the simpler setup.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
