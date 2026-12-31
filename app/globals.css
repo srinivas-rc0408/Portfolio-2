@@ -1035,6 +1035,45 @@ body.xray-mode [data-xray]::before {
   padding-right: 0;
 }
 
+/* /contact lays each item out as
+       <div><div><Icon/></div><div><p>LABEL</p><a>value</a></div></div>
+   so the icon's own wrapper div pushed it onto the line above its label.
+   Make that row a flex line. */
+.page-main div:has(> div:first-child > svg) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.page-main div:has(> div:first-child > svg) > div:first-child {
+  flex: none;
+  padding-top: 0.15rem;
+}
+.page-main div:has(> div:first-child > svg) p {
+  margin: 0 0 0.15rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* Social links ran together as "GitHubLinkedIn". */
+.page-main nav[aria-label="Social media links"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.page-main nav[aria-label="Social media links"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.page-main nav[aria-label="Social media links"] a > div {
+  display: inline-flex;
+  flex: none;
+}
+
 /* /skills and /contact emit <Icon/> followed by its label as siblings. The
    SVG is a block-level replaced element, so each icon sat on its own line
    above its word. Put every icon inline with the text it labels. */
