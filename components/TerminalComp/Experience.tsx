@@ -43,7 +43,7 @@ const Experience: React.FC = () => {
             </div>
 
             <div className="ml-3 sm:ml-6 border-l-2 border-cyan-800/30 pl-3 sm:pl-6 space-y-8">
-              {/* AI Engineer Intern — VLED Lab, IIT Ropar (current role) */}
+              {/* AI Engineer Intern — VLED Lab, IIT Ropar (past role) */}
               <div>
                 <div className="flex items-start gap-3 mb-4">
                   <div className="min-w-0">
@@ -51,39 +51,51 @@ const Experience: React.FC = () => {
                       AI Engineer Intern
                     </h3>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      VLED Lab (Vicharanashala Lab for Education Design), IIT Ropar · Aug 2026 – Oct 2026
+                      VLED Lab (Vicharanashala Lab for Education Design), IIT Ropar · Aug 2026 – Nov 2026
                     </p>
                     <p className="text-gray-400 text-xs sm:text-sm">
                       Remote · Project: Ajrasakha
                     </p>
                   </div>
-                  <span className="ml-auto shrink-0 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-cyan-300">
-                    Current
+                  <span className="ml-auto shrink-0 rounded-full border border-white/20 bg-white/5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-gray-300">
+                    Completed
                   </span>
                 </div>
 
                 <ul className="list-disc list-outside space-y-1.5 text-gray-300 text-sm sm:text-base ml-5 sm:ml-7">
                   <li>
                     <strong className="font-semibold text-white">
-                      Contributing to Ajrasakha
+                      Worked on Ajrasakha
                     </strong>{" "}
                     — an open-source assistant that answers farmers&apos; questions
-                    in their local languages.
+                    in their own language. The project answers in three steps:
+                    expert-verified answers first, then its Package of Practices
+                    database, and a local LLM only as a fallback.
                   </li>
                   <li>
                     <strong className="font-semibold text-white">
-                      3-tier retrieval pipeline
+                      Traced an expert-queue bug
                     </strong>{" "}
-                    — serving expert-verified answers first, then the Package of
-                    Practices database, and calling local LLMs (DeepSeek-R1, Qwen3)
-                    through Ollama only as a fallback.
+                    — three of the four main expert screens showed &ldquo;No
+                    questions&rdquo; when the server had actually failed, so
+                    experts would think their queue was empty. Documented the
+                    cause, a fix in four files and a test plan (issue #1544).
                   </li>
                   <li>
                     <strong className="font-semibold text-white">
-                      Selected competitively
+                      Audited motion accessibility
                     </strong>{" "}
-                    — committing code to a live public repository after selection
-                    through a competitive evaluation.
+                    — 434 animation uses across 165 files ignored the
+                    system&apos;s &ldquo;reduce motion&rdquo; setting. Proposed a
+                    small global fix that keeps loading spinners working (issue
+                    #1545).
+                  </li>
+                  <li>
+                    <strong className="font-semibold text-white">
+                      Selected through a competitive evaluation.
+                    </strong>{" "}
+                    Both items above are documented proposals and were still open
+                    when last checked; no code of mine has been merged there.
                   </li>
                 </ul>
 
@@ -91,11 +103,9 @@ const Experience: React.FC = () => {
                   {[
                     "React",
                     "TypeScript",
-                    "Node.js",
-                    "Express",
-                    "MongoDB Atlas Vector Search",
-                    "Sarvam AI",
-                    "Ollama",
+                    "TanStack Query",
+                    "Tailwind CSS",
+                    "Framer Motion",
                   ].map((t) => (
                     <span
                       key={t}
@@ -168,46 +178,26 @@ const Experience: React.FC = () => {
                       AI Travel Planner
                     </h4>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Jun 2026 · LLM application
+                      Jun 2026 · College mini project (team)
                     </p>
 
                     <ul className="mt-3 list-disc list-outside space-y-1 text-gray-300 text-sm sm:text-base ml-4 sm:ml-5">
                       <li>
-                        Generated personalised, day-by-day itineraries from three
-                        inputs — destination, budget and preferences — using
-                        structured JSON prompts with Google Gemini.
+                        Day-by-day trip plans from a destination, budget and
+                        travel style, using Google Gemini.
                       </li>
                       <li>
-                        Integrated 4 Google services (Gemini, OAuth, Places API,
-                        Firebase Firestore) for secure sign-in, live location
-                        data and trips saved across sessions.
-                      </li>
-                    </ul>
-                  </li>
-
-                  {/* AI Finance Assistant */}
-                  <li className="pl-4 sm:pl-5 relative">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-black border-2 border-cyan-700"
-                    />
-                    <h4 className="text-white font-semibold text-sm sm:text-base font-mono">
-                      AI Finance Assistant
-                    </h4>
-                    <p className="text-gray-400 text-xs sm:text-sm">
-                      2026 · Full-stack + LLM
-                    </p>
-
-                    <ul className="mt-3 list-disc list-outside space-y-1 text-gray-300 text-sm sm:text-base ml-4 sm:ml-5">
-                      <li>
-                        Built a personal-finance assistant on Next.js with 3
-                        modules (dashboard, portfolio, transactions) answering
-                        finance questions via prompt-engineered LLM responses.
-                      </li>
-                      <li>
-                        Designed a relational Prisma database with 5+ models
-                        served through dedicated REST endpoints, with Inngest
-                        running background jobs to keep the dashboard responsive.
+                        Extends an{" "}
+                        <a
+                          href="https://github.com/oykuky/Full-Stack-AI-Trip-Planner"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-dotted underline-offset-2 hover:text-white"
+                        >
+                          open-source trip planner by oykuky
+                        </a>{" "}
+                        with a live map, weather, a mood board and budget pages.
+                        Not written from scratch.
                       </li>
                     </ul>
                   </li>

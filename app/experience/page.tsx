@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import BackToHome from "@/components/BackToHome";
+import PageShell from "@/components/PageShell";
 import { jsonLd } from "@/lib/jsonld";
 import { SITE_URL, SITE_NAME, OG_IMAGE_URL } from "@/lib/seo-config";
 
@@ -10,7 +10,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Experience | Independent AI Project Work · Open to Placements",
-  description: `Experience of ${SITE_NAME}: AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha), Core Member and Head of Media at the Yantra IoT Club (REVA University), plus self-directed work building offline-first LLM and agentic AI systems (AEGIS, ArchAgent, AquaSentinel). Open to AI/ML and SDE internships and 2027 roles.`,
+  description: `Experience of ${SITE_NAME}: AI Engineer Intern at IIT Ropar's VLED Lab (Ajrasakha, Aug-Nov 2026), Core Member and Head of Media at the Yantra IoT Club (REVA University), plus self-directed work on offline-first LLM and agentic AI systems — a codebase migration agent, comb-llm and AEGIS. Open to AI/ML and SDE internships and 2027 roles.`,
   keywords: [
     `${SITE_NAME} Experience`,
     "AI / ML Engineer",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Experience | Independent AI Project Work · Open to Placements",
     description:
-      "AI Engineer Intern at IIT Ropar's VLED Lab plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
+      "Previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
     type: "profile",
     url: `${SITE_URL}/experience`,
     siteName: `${SITE_NAME} - Developer Portfolio`,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Experience | Independent AI Project Work · Open to Placements",
     description:
-      "AI Engineer Intern at IIT Ropar's VLED Lab plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
+      "Previously an AI Engineer Intern at IIT Ropar's VLED Lab (Aug-Nov 2026), plus independent AI/ML project work. Open to AI/ML and SDE internships and 2027 roles.",
     images: [OG_IMAGE_URL],
   },
   robots: {
@@ -121,7 +121,7 @@ export default function Experience() {
 
   return (
     <>
-      <BackToHome />
+      <PageShell current="/experience">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(personSchema) }}
@@ -143,42 +143,67 @@ export default function Experience() {
               Experience
             </h1>
             <p>
-              AI Engineer Intern at IIT Ropar&apos;s VLED Lab, plus independent
-              project work as an AI / ML Engineer — building agentic AI systems
-              and machine learning web applications. Open to AI/ML and SDE
-              internships and 2027 roles.
+              Previously an AI Engineer Intern at IIT Ropar&apos;s VLED Lab, plus
+              independent project work as an AI/ML Engineer — building agentic AI
+              systems and machine learning web applications. Open to AI/ML and
+              SDE internships and 2027 roles.
             </p>
           </header>
 
           <div>
-            {/* AI Engineer Intern — VLED Lab, IIT Ropar (current role) */}
+            {/* AI Engineer Intern — VLED Lab, IIT Ropar (past role) */}
             <article aria-labelledby="iit-ropar-heading">
               <header>
                 <h2 id="iit-ropar-heading">AI Engineer Intern</h2>
                 <p>
                   <strong>
                     VLED Lab (Vicharanashala Lab for Education Design), IIT Ropar
-                    · Aug 2026 – Oct 2026
+                    · Aug 2026 – Nov 2026
                   </strong>{" "}
                   · Remote · Project: Ajrasakha
                 </p>
               </header>
               <ul itemProp="description">
                 <li>
-                  <strong>Contributing to Ajrasakha</strong> — an open-source
-                  assistant that answers farmers&apos; questions in their local
-                  languages.
+                  <strong>Worked on Ajrasakha</strong> — an open-source assistant
+                  that answers farmers&apos; questions in their own language. The
+                  project answers in three steps: expert-verified answers first,
+                  then its Package of Practices database, and a local LLM only as
+                  a fallback.
                 </li>
                 <li>
-                  <strong>3-tier retrieval pipeline</strong> — serving
-                  expert-verified answers first, then the Package of Practices
-                  database, and calling local LLMs (DeepSeek-R1, Qwen3) through
-                  Ollama only as a fallback.
+                  <strong>Traced an expert-queue bug</strong> — three of the four
+                  main expert screens showed &ldquo;No questions&rdquo; when the
+                  server had actually failed, so experts would think their queue
+                  was empty. Documented the cause, a fix in four files and a test
+                  plan (
+                  <a
+                    href="https://github.com/vicharanashala/ajrasakha/issues/1544"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    issue #1544 on GitHub
+                  </a>
+                  ).
                 </li>
                 <li>
-                  <strong>Selected competitively</strong> — committing code to a
-                  live public repository after selection through a competitive
-                  evaluation.
+                  <strong>Audited motion accessibility</strong> — 434 animation
+                  uses across 165 files ignored the system&apos;s &ldquo;reduce
+                  motion&rdquo; setting. Proposed a small global fix that keeps
+                  loading spinners working (
+                  <a
+                    href="https://github.com/vicharanashala/ajrasakha/issues/1545"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    issue #1545 on GitHub
+                  </a>
+                  ).
+                </li>
+                <li>
+                  <strong>Selected through a competitive evaluation.</strong> Both
+                  items above are documented proposals and were still open when
+                  last checked; no code of mine has been merged there.
                 </li>
               </ul>
             </article>
@@ -217,36 +242,28 @@ export default function Experience() {
                 </ul>
               </section>
 
-              {/* AI Travel Planner */}
+              {/* AI Travel Planner — a college team project built on top of
+                  someone else's open-source work, so the credit is required. */}
               <section aria-labelledby="travel-heading">
-                <h3 id="travel-heading">AI Travel Planner · Jun 2026</h3>
+                <h3 id="travel-heading">
+                  AI Travel Planner · College mini project (team) · Jun 2026
+                </h3>
                 <ul itemProp="description">
                   <li>
-                    Generated personalised, day-by-day itineraries from three
-                    inputs — destination, budget and preferences — using
-                    structured JSON prompts with Google Gemini.
+                    Day-by-day trip plans from a destination, budget and travel
+                    style, using Google Gemini.
                   </li>
                   <li>
-                    Integrated 4 Google services (Gemini, OAuth, Places API,
-                    Firebase Firestore) for secure sign-in, live location data
-                    and trips saved across sessions.
-                  </li>
-                </ul>
-              </section>
-
-              {/* AI Finance Assistant */}
-              <section aria-labelledby="finance-heading">
-                <h3 id="finance-heading">AI Finance Assistant · 2026</h3>
-                <ul itemProp="description">
-                  <li>
-                    Built a personal-finance assistant on Next.js with 3 modules
-                    (dashboard, portfolio, transactions) that answers finance
-                    questions using prompt-engineered LLM responses.
-                  </li>
-                  <li>
-                    Designed a relational Prisma database with 5+ models served
-                    through dedicated REST endpoints, with Inngest serverless
-                    functions running background jobs.
+                    Extends an{" "}
+                    <a
+                      href="https://github.com/oykuky/Full-Stack-AI-Trip-Planner"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      open-source trip planner by oykuky
+                    </a>{" "}
+                    with a live map, weather, a mood board and budget pages. Not
+                    written from scratch.
                   </li>
                 </ul>
               </section>
@@ -300,6 +317,7 @@ export default function Experience() {
           </div>
         </div>
       </section>
+      </PageShell>
     </>
   );
 }

@@ -406,27 +406,25 @@ export default function Tag() {
               <span className="text-[var(--theme-accent)]">$</span> whoami
             </span>
 
-            {/* The answer. Quotes carry the accent; "Him" gets the glow. Not a
-                flex row — `.block-cursor` relies on vertical-align to sit on
-                the text baseline, same caret as the hero tagline. */}
+            {/* The answer. `whoami` should actually answer the question: a
+                recruiter who hovers learns who he is and what he does, which
+                "I am Him" did not tell them. Not a flex row — `.block-cursor`
+                relies on vertical-align to sit on the text baseline, same
+                caret as the hero tagline. */}
             <span
-              className={`mt-2 whitespace-nowrap font-mono text-lg font-bold tracking-tight text-white transition-all delay-75 duration-300 ease-out sm:text-xl ${
+              className={`mt-2 flex flex-col items-center font-mono font-bold tracking-tight text-white transition-all delay-75 duration-300 ease-out ${
                 greet
                   ? "translate-y-0 opacity-100"
                   : "translate-y-2 opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
               }`}
             >
-              I am{" "}
-              <span className="text-[var(--theme-accent)]">&ldquo;</span>
-              <span
-                style={{
-                  textShadow: "0 0 22px rgba(var(--theme-accent-rgb), 0.55)",
-                }}
-              >
-                Him
+              <span className="whitespace-nowrap text-lg sm:text-xl">
+                I am Srinivas
+                <span className="block-cursor" aria-hidden />
               </span>
-              <span className="text-[var(--theme-accent)]">&rdquo;</span>
-              <span className="block-cursor" aria-hidden />
+              <span className="mt-0.5 whitespace-nowrap text-[11px] font-normal tracking-normal text-[var(--theme-accent)] sm:text-xs">
+                AI/ML Engineer
+              </span>
             </span>
 
             {/* "Click to view" — a transparent ghost button: no fill, just a
@@ -479,15 +477,16 @@ export default function Tag() {
         </p>
       </div>
 
-      {/* Current role — the IIT Ropar internship, highlighted. A prestige
-          signal right under the name; opens the full experience board. */}
-      <div className="mt-3 flex justify-center">
+      {/* Availability — what he wants next. The IIT Ropar internship ended in
+          Nov 2026, so it reads as "Previously" here and the live green dot is
+          gone; it is a finished role, not a current one. Opens the board. */}
+      <div className="mt-3 flex flex-col items-center gap-1.5">
         <motion.button
           type="button"
           onClick={() => execInTerminal("experience")}
           whileTap={{ scale: 0.97 }}
-          aria-label="Current role: AI Engineer Intern at VLED Lab, IIT Ropar — open experience"
-          title="Current role — open experience"
+          aria-label="Open to AI/ML roles, 2027 graduate — open experience"
+          title="Open experience"
           className="group/role inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[rgba(var(--accent-rgb),0.45)] bg-[rgba(var(--accent-rgb),0.1)] px-3 py-1.5 font-mono text-[11px] text-[var(--text)] shadow-[0_0_18px_-7px_rgba(var(--accent-rgb),0.7)] transition-all duration-200 hover:border-[rgba(var(--accent-rgb),0.7)] hover:bg-[rgba(var(--accent-rgb),0.16)] active:scale-[0.97]"
         >
           <Briefcase
@@ -496,14 +495,13 @@ export default function Tag() {
             aria-hidden
             className="shrink-0 text-[var(--accent)]"
           />
-          <span className="font-semibold">AI Engineer Intern</span>
+          <span className="font-semibold">Open to AI/ML roles</span>
           <span className="text-[var(--text-secondary)]">·</span>
-          <span>IIT Ropar</span>
-          <span className="relative ml-0.5 flex h-1.5 w-1.5 shrink-0" aria-hidden>
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          </span>
+          <span>2027 graduate</span>
         </motion.button>
+        <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+          Previously: AI Engineer Intern, IIT Ropar
+        </span>
       </div>
 
       {/* Current focus — the live “what I'm building now” signal. Opens the

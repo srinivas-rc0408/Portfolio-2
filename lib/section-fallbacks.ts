@@ -28,20 +28,26 @@ export const CERTIFICATES_PDF = "/certificates/srinivas-rc-certificates.pdf";
 // scans in CERTIFICATES_PDF, so the site matches the verifiable documents.
 export const CERTIFICATES: SectionEntry[] = [
   {
+    title: "Deep Learning — 12-Week Academic Programme (Proctored)",
+    description: "IIT Ropar / NPTEL",
+    date: "2026",
+  },
+  {
     title: "Artificial Intelligence: Foundations and Algorithms",
     description: "IIT Delhi / NPTEL",
     date: "2026",
+  },
+  {
+    title: "AI for Scientific Research (4-Course Specialisation)",
+    description: "Coursera — LearnQuest",
+    date: "2026",
+    link: "https://coursera.org/verify/specialization/Y6S3PA5HHGA8",
   },
   {
     title: "Copado AI Certification",
     description: "Copado — Copado Certified (Salesforce DevOps)",
     date: "July 2026",
     credentialId: "074453",
-  },
-  {
-    title: "Deep Learning — 12-Week Academic Programme (Proctored)",
-    description: "IIT Ropar / NPTEL",
-    date: "2026",
   },
   {
     title: "MLOps Zero to Hero",
@@ -106,13 +112,13 @@ export const EXPERIENCE: SectionEntry[] = [
   {
     title: "AI Engineer Intern — VLED Lab (Vicharanashala Lab for Education Design), IIT Ropar",
     description:
-      "Project: Ajrasakha — React, TypeScript, Node.js, Express, MongoDB Atlas Vector Search, Sarvam AI, Ollama. Contributing to Ajrasakha, an open-source assistant that answers farmers' questions in local languages. Working on a 3-tier retrieval pipeline that serves expert-verified answers first, then the Package of Practices database, and calls local LLMs (DeepSeek-R1, Qwen3) through Ollama only as a fallback. Committing code to a live public repository after selection through a competitive evaluation.",
-    date: "Remote · Aug 2026 – Oct 2026",
+      "Project: Ajrasakha — React, TypeScript, TanStack Query, Tailwind CSS, Framer Motion. Worked on Ajrasakha, an open-source assistant that answers farmers' questions in their own language; the project answers in three steps — expert-verified answers first, then its Package of Practices database, and a local LLM only as a fallback. Traced a bug where three of the four main expert screens showed \"No questions\" when the server had actually failed, so experts would think their queue was empty; documented the cause, a fix in four files and a test plan (issue #1544). Audited motion accessibility across the frontend: 434 animation uses in 165 files ignored the system's \"reduce motion\" setting, and proposed a small global fix that keeps loading spinners working (issue #1545). Selected through a competitive evaluation.",
+    date: "Remote · Aug 2026 – Nov 2026",
   },
   {
     title: "Independent AI/ML Engineering — Self-Directed Projects",
     description:
-      "Design, build, and ship full-stack AI products end to end — from a 4-stage Gemini prompt-chaining platform (ArchAgent) to MLOps pipelines and LLM-powered web apps, plus AEGIS, built with Team Alpha for Smart India Hackathon 2026. Integrate real production stacks (Google Gemini, Hugging Face, FastAPI, PostgreSQL/Neon, Docker, Ollama), and continuously explore the open-source ecosystem on GitHub — evaluating new frameworks, plugins, and tooling and turning them into production-grade builds. Open to AI/ML internships and placements.",
+      "Design, build, and ship full-stack AI products end to end — from a 4-stage Gemini prompt-chaining platform (ArchAgent) to a codebase migration agent and LLM-powered web apps, plus AEGIS, built with Team Alpha for Smart India Hackathon 2026. Work across Google Gemini, Hugging Face, FastAPI, PostgreSQL (Neon), Docker and Ollama, and keep exploring the open-source ecosystem on GitHub. Open to AI/ML internships and placements.",
     date: "Self-directed · 2025 – Present",
   },
   {
@@ -125,15 +131,16 @@ export const EXPERIENCE: SectionEntry[] = [
 
 export const ACHIEVEMENTS: SectionEntry[] = [
   {
+    title: "Built the software for the first-prize team, INNOVEX 2026, RRCE Bengaluru",
+    description:
+      "Built the software for the student team that won first prize at INNOVEX 2026, RRCE Bengaluru. The robot and the prize are the team's; the web control room is mine.",
+    date: "November 2026",
+  },
+  {
     title: "3rd Place — IoT Hackathon, REVA University",
     description:
       "Placed 3rd in a university IoT hackathon and competed in several more, building working prototypes in teams under tight deadlines.",
     date: "2025",
-  },
-  {
-    title: "Certified — Deep Learning (IIT Ropar / NPTEL)",
-    description: "Completed the 12-week proctored academic programme.",
-    date: "2026",
   },
 ];
 
@@ -150,8 +157,8 @@ export const CONNECT: SectionEntry[] = [
   },
   {
     title: "LinkedIn",
-    description: "linkedin.com/in/srinivas-r-c",
-    link: "https://linkedin.com/in/srinivas-r-c",
+    description: "linkedin.com/in/srinivas-r-c-169406294",
+    link: "https://www.linkedin.com/in/srinivas-r-c-169406294",
   },
 ];
 

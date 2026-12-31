@@ -134,7 +134,7 @@ const MatrixRainOutput: React.FC<{ onDone: () => void; duration?: number }> = ({
       <div className="flex items-center gap-2 border-b border-[#00ff41]/20 px-3 py-1">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#00ff41]" />
         <span className="font-mono text-[10px] tracking-widest text-[#00ff41]/70">
-          MULTI-AGENT PROTOCOL BOOT SEQUENCE
+          TERMINAL BOOT SEQUENCE
         </span>
       </div>
       <canvas
@@ -765,7 +765,7 @@ export default function Terminal({
                         [SYS]
                       </span>{" "}
                       <span className="text-white/90">
-                        Multi-Agent Architecture protocol initialized.
+                        Terminal ready.
                       </span>
                     </span>
                   ),

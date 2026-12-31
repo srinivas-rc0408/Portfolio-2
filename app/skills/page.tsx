@@ -1,5 +1,5 @@
 import { SITE_URL, OG_IMAGE_URL } from "@/lib/seo-config";
-import BackToHome from "@/components/BackToHome";
+import PageShell from "@/components/PageShell";
 import { jsonLd } from "@/lib/jsonld";
 import { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -315,7 +315,7 @@ export default function Skills() {
 
   return (
     <>
-      <BackToHome />
+      <PageShell current="/skills">
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
@@ -363,20 +363,9 @@ export default function Skills() {
             ))}
           </div>
 
-          {/* Footer */}
-          <footer>
-            <p>
-              <span>└─$</span>{" "}
-              {skillsData.languages.length +
-                skillsData.ai_ml.length +
-                skillsData.frameworks.length +
-                skillsData.tools.length +
-                skillsData.linux.length}{" "}
-              total skills across {categories.length} categories
-            </p>
-          </footer>
         </div>
       </section>
+      </PageShell>
     </>
   );
 }
