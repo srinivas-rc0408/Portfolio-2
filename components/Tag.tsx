@@ -406,27 +406,25 @@ export default function Tag() {
               <span className="text-[var(--theme-accent)]">$</span> whoami
             </span>
 
-            {/* The answer. Quotes carry the accent; "Him" gets the glow. Not a
-                flex row — `.block-cursor` relies on vertical-align to sit on
-                the text baseline, same caret as the hero tagline. */}
+            {/* The answer. `whoami` should actually answer the question: a
+                recruiter who hovers learns who he is and what he does, which
+                "I am Him" did not tell them. Not a flex row — `.block-cursor`
+                relies on vertical-align to sit on the text baseline, same
+                caret as the hero tagline. */}
             <span
-              className={`mt-2 whitespace-nowrap font-mono text-lg font-bold tracking-tight text-white transition-all delay-75 duration-300 ease-out sm:text-xl ${
+              className={`mt-2 flex flex-col items-center font-mono font-bold tracking-tight text-white transition-all delay-75 duration-300 ease-out ${
                 greet
                   ? "translate-y-0 opacity-100"
                   : "translate-y-2 opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100"
               }`}
             >
-              I am{" "}
-              <span className="text-[var(--theme-accent)]">&ldquo;</span>
-              <span
-                style={{
-                  textShadow: "0 0 22px rgba(var(--theme-accent-rgb), 0.55)",
-                }}
-              >
-                Him
+              <span className="whitespace-nowrap text-lg sm:text-xl">
+                I am Srinivas
+                <span className="block-cursor" aria-hidden />
               </span>
-              <span className="text-[var(--theme-accent)]">&rdquo;</span>
-              <span className="block-cursor" aria-hidden />
+              <span className="mt-0.5 whitespace-nowrap text-[11px] font-normal tracking-normal text-[var(--theme-accent)] sm:text-xs">
+                AI/ML Engineer
+              </span>
             </span>
 
             {/* "Click to view" — a transparent ghost button: no fill, just a

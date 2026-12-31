@@ -54,9 +54,7 @@ const FOCUS: FocusItem[] = [
           <strong className="text-zinc-200">The build:</strong> a QLoRA
           fine-tune of Microsoft Phi-4-mini (3.8B) with Unsloth on a free Colab
           T4, on 141 hand-shaped examples; merged, converted to GGUF, quantised
-          to Q4_K_M (about 2.5&nbsp;GB) and served with Ollama. <C>jcode</C>, my
-          executor layer, turns the model&apos;s JSON into real work and records
-          every command, result and correction as training data.
+          to Q4_K_M (about 2.5&nbsp;GB) and served with Ollama.
         </p>
         <p>
           <strong className="text-zinc-200">The result:</strong> across 41

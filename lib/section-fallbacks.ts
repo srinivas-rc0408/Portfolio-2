@@ -28,20 +28,26 @@ export const CERTIFICATES_PDF = "/certificates/srinivas-rc-certificates.pdf";
 // scans in CERTIFICATES_PDF, so the site matches the verifiable documents.
 export const CERTIFICATES: SectionEntry[] = [
   {
+    title: "Deep Learning — 12-Week Academic Programme (Proctored)",
+    description: "IIT Ropar / NPTEL",
+    date: "2026",
+  },
+  {
     title: "Artificial Intelligence: Foundations and Algorithms",
     description: "IIT Delhi / NPTEL",
     date: "2026",
+  },
+  {
+    title: "AI for Scientific Research (4-Course Specialisation)",
+    description: "Coursera — LearnQuest",
+    date: "2026",
+    link: "https://coursera.org/verify/specialization/Y6S3PA5HHGA8",
   },
   {
     title: "Copado AI Certification",
     description: "Copado — Copado Certified (Salesforce DevOps)",
     date: "July 2026",
     credentialId: "074453",
-  },
-  {
-    title: "Deep Learning — 12-Week Academic Programme (Proctored)",
-    description: "IIT Ropar / NPTEL",
-    date: "2026",
   },
   {
     title: "MLOps Zero to Hero",
@@ -130,11 +136,6 @@ export const ACHIEVEMENTS: SectionEntry[] = [
       "Placed 3rd in a university IoT hackathon and competed in several more, building working prototypes in teams under tight deadlines.",
     date: "2025",
   },
-  {
-    title: "Certified — Deep Learning (IIT Ropar / NPTEL)",
-    description: "Completed the 12-week proctored academic programme.",
-    date: "2026",
-  },
 ];
 
 export const CONNECT: SectionEntry[] = [
@@ -150,8 +151,8 @@ export const CONNECT: SectionEntry[] = [
   },
   {
     title: "LinkedIn",
-    description: "linkedin.com/in/srinivas-r-c",
-    link: "https://linkedin.com/in/srinivas-r-c",
+    description: "linkedin.com/in/srinivas-r-c-169406294",
+    link: "https://www.linkedin.com/in/srinivas-r-c-169406294",
   },
 ];
 

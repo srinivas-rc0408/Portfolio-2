@@ -27,10 +27,15 @@ function readPublicProjects(): PublicProject[] {
   const fromCms: PublicProject[] = getItems("projects").map((item) => ({
     name: item.title,
     description: item.description,
-    imageUrl: item.imageUrl ?? "/images/logo.jpg",
+    imageUrl: item.imageUrl ?? "",
     liveUrl: item.link ?? "#",
     githubUrl: item.githubUrl ?? "#",
     tech: item.tech ?? [],
+    // A CMS row carries no tier/status of its own: `starred` decides featured,
+    // and anything unstarred is "more work". Status falls back to the most
+    // modest honest label rather than claiming a project is live.
+    tier: item.starred ? ("featured" as const) : ("more" as const),
+    status: "Prototype" as const,
     starred: item.starred,
   }));
   return fromCms.length > 0 ? fromCms : staticProjects;

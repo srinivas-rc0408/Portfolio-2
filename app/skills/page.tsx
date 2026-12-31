@@ -363,18 +363,6 @@ export default function Skills() {
             ))}
           </div>
 
-          {/* Footer */}
-          <footer>
-            <p>
-              <span>└─$</span>{" "}
-              {skillsData.languages.length +
-                skillsData.ai_ml.length +
-                skillsData.frameworks.length +
-                skillsData.tools.length +
-                skillsData.linux.length}{" "}
-              total skills across {categories.length} categories
-            </p>
-          </footer>
         </div>
       </section>
       </PageShell>

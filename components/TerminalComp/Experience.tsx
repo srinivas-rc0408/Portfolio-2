@@ -178,46 +178,26 @@ const Experience: React.FC = () => {
                       AI Travel Planner
                     </h4>
                     <p className="text-gray-400 text-xs sm:text-sm">
-                      Jun 2026 · LLM application
+                      Jun 2026 · College mini project (team)
                     </p>
 
                     <ul className="mt-3 list-disc list-outside space-y-1 text-gray-300 text-sm sm:text-base ml-4 sm:ml-5">
                       <li>
-                        Generated personalised, day-by-day itineraries from three
-                        inputs — destination, budget and preferences — using
-                        structured JSON prompts with Google Gemini.
+                        Day-by-day trip plans from a destination, budget and
+                        travel style, using Google Gemini.
                       </li>
                       <li>
-                        Integrated 4 Google services (Gemini, OAuth, Places API,
-                        Firebase Firestore) for secure sign-in, live location
-                        data and trips saved across sessions.
-                      </li>
-                    </ul>
-                  </li>
-
-                  {/* AI Finance Assistant */}
-                  <li className="pl-4 sm:pl-5 relative">
-                    <span
-                      aria-hidden="true"
-                      className="absolute -left-[7px] top-1.5 w-3 h-3 rounded-full bg-black border-2 border-cyan-700"
-                    />
-                    <h4 className="text-white font-semibold text-sm sm:text-base font-mono">
-                      AI Finance Assistant
-                    </h4>
-                    <p className="text-gray-400 text-xs sm:text-sm">
-                      2026 · Full-stack + LLM
-                    </p>
-
-                    <ul className="mt-3 list-disc list-outside space-y-1 text-gray-300 text-sm sm:text-base ml-4 sm:ml-5">
-                      <li>
-                        Built a personal-finance assistant on Next.js with 3
-                        modules (dashboard, portfolio, transactions) answering
-                        finance questions via prompt-engineered LLM responses.
-                      </li>
-                      <li>
-                        Designed a relational Prisma database with 5+ models
-                        served through dedicated REST endpoints, with Inngest
-                        running background jobs to keep the dashboard responsive.
+                        Extends an{" "}
+                        <a
+                          href="https://github.com/oykuky/Full-Stack-AI-Trip-Planner"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-dotted underline-offset-2 hover:text-white"
+                        >
+                          open-source trip planner by oykuky
+                        </a>{" "}
+                        with a live map, weather, a mood board and budget pages.
+                        Not written from scratch.
                       </li>
                     </ul>
                   </li>

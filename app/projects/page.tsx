@@ -362,7 +362,7 @@ export default async function Projects() {
                   >
                     <Image
                       src={project.imageUrl}
-                      alt={`${project.name} - Full-stack web application screenshot`}
+                      alt={`Screenshot of ${project.name}`}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       style={{ objectFit: "cover" }}
@@ -462,7 +462,6 @@ export default async function Projects() {
                       {/* Status indicator */}
                       <div>
                         <div></div>
-                        <span>active</span>
                       </div>
                     </footer>
                   </div>
@@ -477,7 +476,6 @@ export default async function Projects() {
               <span>Total projects: {projectsData.length}</span>
               <div>
                 <div></div>
-                <span>All repositories active</span>
               </div>
             </div>
           </footer>

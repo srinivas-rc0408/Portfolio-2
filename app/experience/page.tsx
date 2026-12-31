@@ -242,36 +242,28 @@ export default function Experience() {
                 </ul>
               </section>
 
-              {/* AI Travel Planner */}
+              {/* AI Travel Planner — a college team project built on top of
+                  someone else's open-source work, so the credit is required. */}
               <section aria-labelledby="travel-heading">
-                <h3 id="travel-heading">AI Travel Planner · Jun 2026</h3>
+                <h3 id="travel-heading">
+                  AI Travel Planner · College mini project (team) · Jun 2026
+                </h3>
                 <ul itemProp="description">
                   <li>
-                    Generated personalised, day-by-day itineraries from three
-                    inputs — destination, budget and preferences — using
-                    structured JSON prompts with Google Gemini.
+                    Day-by-day trip plans from a destination, budget and travel
+                    style, using Google Gemini.
                   </li>
                   <li>
-                    Integrated 4 Google services (Gemini, OAuth, Places API,
-                    Firebase Firestore) for secure sign-in, live location data
-                    and trips saved across sessions.
-                  </li>
-                </ul>
-              </section>
-
-              {/* AI Finance Assistant */}
-              <section aria-labelledby="finance-heading">
-                <h3 id="finance-heading">AI Finance Assistant · 2026</h3>
-                <ul itemProp="description">
-                  <li>
-                    Built a personal-finance assistant on Next.js with 3 modules
-                    (dashboard, portfolio, transactions) that answers finance
-                    questions using prompt-engineered LLM responses.
-                  </li>
-                  <li>
-                    Designed a relational Prisma database with 5+ models served
-                    through dedicated REST endpoints, with Inngest serverless
-                    functions running background jobs.
+                    Extends an{" "}
+                    <a
+                      href="https://github.com/oykuky/Full-Stack-AI-Trip-Planner"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      open-source trip planner by oykuky
+                    </a>{" "}
+                    with a live map, weather, a mood board and budget pages. Not
+                    written from scratch.
                   </li>
                 </ul>
               </section>
