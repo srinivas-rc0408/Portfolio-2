@@ -523,7 +523,7 @@ export default function Tag() {
             currently building
           </span>
           <span className="block truncate font-mono text-[13px] font-semibold text-[var(--text)]">
-            Personal AI Agent
+            comb-llm and Hornet
           </span>
         </span>
         <span

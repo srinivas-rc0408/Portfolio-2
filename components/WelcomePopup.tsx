@@ -15,7 +15,9 @@ import { Bot, X } from "lucide-react";
  */
 
 const DISMISS_KEY = "portfolio:welcome-dismissed";
-const APPEAR_MS = 1500;
+// 15s, not 1.5s: on a phone the toast slid over the first screen before the
+// visitor had read anything.
+const APPEAR_MS = 15000;
 const AUTO_HIDE_MS = 40_000; // if untouched, quietly retires so the quote can show
 
 export default function WelcomePopup() {

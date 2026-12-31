@@ -34,7 +34,11 @@ export default function PageShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="page-shell">
+    // data-page scopes page-specific CSS. Without it the project-card rules
+    // (grid, bordered card, icon rows) matched any page with the same generic
+    // shape, which is what made /about overlap its own text and draw empty
+    // boxes around Education and "What I'm Doing".
+    <div className="page-shell" data-page={current}>
       <nav className="page-nav" aria-label="Site sections">
         <Link href="/" className="page-nav-home">
           <ArrowLeft size={15} aria-hidden />

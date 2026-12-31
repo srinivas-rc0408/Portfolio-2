@@ -953,12 +953,12 @@ body.xray-mode [data-xray]::before {
 
 /* The page was one very long column. Two columns from 860px up; the shell's
    measure is widened on this page so the cards have room to breathe. */
-.page-shell:has(#projects-section) .page-nav,
-.page-shell:has(#projects-section) .page-main,
-.page-shell:has(#projects-section) .page-foot {
+.page-shell[data-page="/projects"] .page-nav,
+.page-shell[data-page="/projects"] .page-main,
+.page-shell[data-page="/projects"] .page-foot {
   --measure: 104ch;
 }
-.page-main section > div:has(> article) {
+.page-shell[data-page="/projects"] .page-main section > div:has(> article) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
@@ -966,11 +966,11 @@ body.xray-mode [data-xray]::before {
   align-items: stretch;
 }
 @media (min-width: 860px) {
-  .page-main section > div:has(> article) {
+  .page-shell[data-page="/projects"] .page-main section > div:has(> article) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.page-main article > div {
+.page-shell[data-page="/projects"] .page-main article > div {
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -979,22 +979,22 @@ body.xray-mode [data-xray]::before {
   background: var(--surface);
   overflow: hidden;
 }
-.page-main article > div > div:last-child {
+.page-shell[data-page="/projects"] .page-main article > div > div:last-child {
   padding: 1rem 1.1rem 1.2rem;
 }
-.page-main article h3 {
+.page-shell[data-page="/projects"] .page-main article h3 {
   margin-top: 0;
 }
 
 /* "live" and "code" were touching. Space the links and keep each icon on the
    same line as its own word. */
-.page-main nav[aria-label="Project links"] {
+.page-shell[data-page="/projects"] .page-main nav[aria-label="Project links"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
   margin-top: 0.9rem;
 }
-.page-main nav[aria-label="Project links"] a {
+.page-shell[data-page="/projects"] .page-main nav[aria-label="Project links"] a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -1003,7 +1003,7 @@ body.xray-mode [data-xray]::before {
 }
 
 /* Archive table: left-aligned, padded, and "GitHub" never wraps. */
-.page-main table {
+.page-shell[data-page="/projects"] .page-main table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 0.75rem;
@@ -1011,26 +1011,26 @@ body.xray-mode [data-xray]::before {
   /* long descriptions must not squeeze the other columns */
   table-layout: auto;
 }
-.page-main thead th {
+.page-shell[data-page="/projects"] .page-main thead th {
   text-align: left;
   border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
   font-weight: 700;
 }
-.page-main th,
-.page-main td {
+.page-shell[data-page="/projects"] .page-main th,
+.page-shell[data-page="/projects"] .page-main td {
   text-align: left;
   vertical-align: top;
   padding: 0.6rem 0.9rem 0.6rem 0;
   border-bottom: 1px solid var(--border);
 }
-.page-main tbody th[scope="row"] {
+.page-shell[data-page="/projects"] .page-main tbody th[scope="row"] {
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
   padding-right: 1.25rem;
 }
-.page-main td:last-child {
+.page-shell[data-page="/projects"] .page-main td:last-child {
   white-space: nowrap;
   padding-right: 0;
 }
@@ -1039,16 +1039,16 @@ body.xray-mode [data-xray]::before {
        <div><div><Icon/></div><div><p>LABEL</p><a>value</a></div></div>
    so the icon's own wrapper div pushed it onto the line above its label.
    Make that row a flex line. */
-.page-main div:has(> div:first-child > svg) {
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) {
   display: flex;
   align-items: flex-start;
   gap: 0.65rem;
 }
-.page-main div:has(> div:first-child > svg) > div:first-child {
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) > div:first-child {
   flex: none;
   padding-top: 0.15rem;
 }
-.page-main div:has(> div:first-child > svg) p {
+.page-shell[data-page="/contact"] .page-main div:has(> div:first-child > svg) p {
   margin: 0 0 0.15rem;
   color: var(--text-secondary);
   font-size: 0.75rem;
@@ -1056,92 +1056,98 @@ body.xray-mode [data-xray]::before {
 }
 
 /* Social links ran together as "GitHubLinkedIn". */
-.page-main nav[aria-label="Social media links"] {
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.5rem;
   margin-top: 0.5rem;
 }
-.page-main nav[aria-label="Social media links"] a {
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] a {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   min-height: 44px;
   white-space: nowrap;
 }
-.page-main nav[aria-label="Social media links"] a > div {
+.page-shell[data-page="/contact"] .page-main nav[aria-label="Social media links"] a > div {
   display: inline-flex;
   flex: none;
 }
 
-/* /skills and /contact emit <Icon/> followed by its label as siblings. The
-   SVG is a block-level replaced element, so each icon sat on its own line
-   above its word. Put every icon inline with the text it labels. */
-.page-main h3:has(svg),
-.page-main h2:has(svg),
-.page-main p:has(> svg),
-.page-main li:has(> svg),
-.page-main a:has(svg),
-.page-main div:has(> svg + span),
-.page-main span:has(> svg + span) {
+/* --- /skills: chips must wrap, never widen the page ----------------------
+   At 360px the chip row was laid out beside its label and pushed the document
+   to 404px, so the whole page scrolled sideways. Stack label over chips and
+   let the chip row take the full width. */
+.page-shell[data-page="/skills"] .page-main [role="list"] {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0.4rem;
+}
+.page-shell[data-page="/skills"] .page-main [role="listitem"] {
+  /* a long token (e.g. "Hybrid Retrieval (FAISS, BM25)") must break, not
+     force the line wider than the screen */
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Nothing on any page may make the document wider than the viewport. */
+.page-shell,
+.page-shell .page-main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.page-main pre,
+.page-main code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* --- /contact: the panels had borders but no inner padding ---------------- */
+.page-shell[data-page="/contact"] .page-main section > div,
+.page-shell[data-page="/contact"] .page-main section {
+  padding-inline: 0;
+}
+.page-shell[data-page="/contact"] .page-main > section {
+  padding: 0;
+  border: 0;
+}
+
+/* --- /projects: show the whole picture, don't crop it -------------------- */
+.page-shell[data-page="/projects"] .page-main article img {
+  /* cover cropped the migration chart and the niri panel. contain shows the
+     whole image; the dark plate keeps the letterboxing from looking broken. */
+  object-fit: contain !important;
+  background: #0b0b0b;
+  padding: 0.5rem;
+}
+/* The small file name at the top of a card sat flush against the border. */
+.page-shell[data-page="/projects"] .page-main article > div > header {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* /about puts a decorative icon in its own <div> before each h3, and /skills
+   puts one before each "…_modules:" label. Both are block-level, so the icon
+   stranded itself on the line above. Pull each one inline with its own text.
+   Scoped per page — the earlier unscoped version of this rule is what broke
+   /about's layout. */
+.page-shell[data-page="/about"] .page-main div:has(> svg:only-child) {
   display: inline-flex;
+  margin-right: 0.45rem;
+  vertical-align: -0.2em;
+}
+.page-shell[data-page="/about"] .page-main div:has(> svg:only-child) + h3 {
+  display: inline;
+}
+.page-shell[data-page="/skills"] .page-main div:has(> svg + span) {
+  display: flex;
   align-items: center;
   gap: 0.45rem;
-  flex-wrap: wrap;
-}
-/* Headings keep their block layout; only the icon goes inline. */
-.page-main h2:has(svg),
-.page-main h3:has(svg) {
-  display: flex;
-}
-
-/* --- case study page ----------------------------------------------------- */
-.case-study .cs-figure {
-  margin: 1rem 0 1.5rem;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--surface);
-  color: var(--text);
-}
-.case-study figcaption {
-  margin-top: 0.6rem;
-  color: var(--text-secondary);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-/* The results table is wide; it scrolls inside its own box so the page body
-   never scrolls sideways on a phone. */
-.case-study .cs-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.case-study .cs-scroll table {
-  min-width: 34rem;
-}
-.case-study code {
-  padding: 0.1rem 0.3rem;
-  border-radius: 0.25rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.875em;
-}
-
-/* Readable on paper: dark text on white (6.7). */
-@media print {
-  .page-shell,
-  .case-study {
-    background: #fff !important;
-    color: #000 !important;
-  }
-  .page-nav,
-  .page-foot {
-    display: none !important;
-  }
-  .case-study a {
-    color: #000 !important;
-    text-decoration: underline;
-  }
 }
 
 /* Every focusable element keeps a visible ring (6.7). */

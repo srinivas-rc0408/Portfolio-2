@@ -318,7 +318,7 @@ const Highlights: React.FC<{ onOpen: (slug: string) => void }> = ({ onOpen }) =>
       {[
         {
           name: "Codebase Migration Agent",
-          result: "5 of 5 benchmark tasks pass; without the repair loop, 3 fail",
+          result: "5 of 5 benchmark tasks pass with the deterministic corrector",
         },
         {
           name: "comb-llm",

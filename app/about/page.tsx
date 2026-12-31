@@ -361,8 +361,8 @@ export default function About() {
                     for Smart India Hackathon 2026, and <strong>ArchAgent</strong>,
                     an AI architectural design
                     platform that turns a text brief into 3D renders, panoramic
-                    views and itemised cost estimates through a 4-stage Gemini
-                    prompt-chaining pipeline. Focused on prompt engineering and
+                    views and itemised cost estimates through a Gemini prompt
+                    chain. Focused on prompt engineering and
                     shipping AI-powered web applications.
                   </p>
                 </article>
