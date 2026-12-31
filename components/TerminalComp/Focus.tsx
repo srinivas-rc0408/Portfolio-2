@@ -86,7 +86,7 @@ const FOCUS: FocusItem[] = [
       "Linux",
     ],
     stage:
-      "Ablation published. No retraining until the training data has correct multi-agent plans.",
+      "Ablation done. No retraining until the training data has correct multi-agent plans.",
   },
 
   /* ─────────── 2. Codebase migration agent — B.Tech major project ───────── */

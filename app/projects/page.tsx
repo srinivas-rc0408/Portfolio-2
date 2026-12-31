@@ -147,9 +147,35 @@ interface ProjectView {
   liveUrl: string;
   githubUrl: string;
   tech: string[];
+  tier: "featured" | "more" | "archive";
+  status: string;
+  award?: string;
+}
+
+/** cms_entry has no tier/status/award column — match the row back to the
+ *  canonical array by title, exactly as the terminal view does. */
+function byTitle(title: string) {
+  return seedProjects.find((p) => p.name === title);
+}
+
+/** Short file name for a card: "aegis", never the whole slugified title. */
+function projectSlug(name: string): string {
+  return (
+    name
+      .split(/[\u2014\u2013:(]/)[0]
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .split("-")
+      .filter(Boolean)
+      .slice(0, 2)
+      .join("-") || "project"
+  );
 }
 
 function cmsEntryToProject(e: DbCmsEntry): ProjectView {
+  const canon = byTitle(e.title);
   return {
     name: e.title,
     description: e.description,
@@ -157,6 +183,9 @@ function cmsEntryToProject(e: DbCmsEntry): ProjectView {
     liveUrl: e.link || "#",
     githubUrl: e.githubUrl || "#",
     tech: e.tech,
+    tier: canon?.tier ?? "more",
+    status: canon?.status ?? "Prototype",
+    award: canon?.award,
   };
 }
 
@@ -180,6 +209,127 @@ const breadcrumbStructuredData = {
   ],
 };
 
+/** One project card. Used for Featured and More work; the archive is a table. */
+function ProjectCard({ project, index }: { project: ProjectView; index: number }) {
+  const hasRepo = Boolean(project.githubUrl && project.githubUrl !== "#");
+  return (
+    <article
+      aria-labelledby={`project-${index}-title`}
+      itemScope
+      itemType="https://schema.org/SoftwareSourceCode"
+    >
+      <div>
+        <header>
+          <div aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div>
+            <span>{projectSlug(project.name)}</span>
+          </div>
+        </header>
+
+        {/* A screenshot only when a real one exists — otherwise a text card,
+            never a broken image and never the logo as a stand-in. */}
+        {project.imageUrl ? (
+          <div style={{ position: "relative", width: "100%", height: "300px", overflow: "hidden" }}>
+            <Image
+              src={project.imageUrl}
+              alt={`Screenshot of ${project.name}`}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              style={{ objectFit: "cover" }}
+              priority={index < 2}
+            />
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center",
+              height: "120px", padding: "0 16px",
+              border: "1px solid var(--border)", borderRadius: "8px",
+              fontFamily: "var(--font-mono)", fontSize: "14px", color: "rgba(229,231,235,0.7)",
+            }}
+          >
+            {projectSlug(project.name)}
+          </div>
+        )}
+
+        <div>
+          <div>
+            <h3 id={`project-${index}-title`} itemProp="name">
+              {project.name}
+            </h3>
+            <p>
+              <span>{project.status}</span>
+              {project.award ? <strong> · {project.award}</strong> : null}
+            </p>
+          </div>
+
+          <div role="list" aria-label="Technologies used">
+            {project.tech.map((tech) => (
+              <span key={tech} role="listitem" itemProp="programmingLanguage">
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <p itemProp="description">{project.description}</p>
+
+          {hasRepo ? (
+            <div
+              data-clone-cmd={`git clone ${project.githubUrl}.git`}
+              role="button"
+              tabIndex={0}
+              aria-label={`Copy git clone command for ${project.name}`}
+              style={{
+                marginTop: "12px", padding: "10px 12px",
+                border: "1px solid rgba(var(--theme-accent-rgb), 0.25)", borderRadius: "8px",
+                fontFamily: "var(--font-mono)", cursor: "pointer", userSelect: "none",
+                display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap",
+              }}
+            >
+              <span style={{ color: "var(--accent)" }} aria-hidden="true">$</span>
+              <span style={{ color: "#9ca3af" }}>git clone</span>
+              <span style={{ color: "var(--theme-accent)", wordBreak: "break-all", flex: "1 1 auto" }}>
+                {project.githubUrl}.git
+              </span>
+              <span data-copy-label style={{ color: "rgba(229,231,235,0.8)", fontSize: "12px", whiteSpace: "nowrap" }}>
+                Click to copy
+              </span>
+            </div>
+          ) : (
+            <p style={{ marginTop: "12px", color: "rgba(229,231,235,0.7)" }}>Code not public</p>
+          )}
+
+          <footer>
+            <nav aria-label="Project links">
+              {project.liveUrl && project.liveUrl !== "#" && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+                   aria-label={`View ${project.name} live demo`} itemProp="url">
+                  <ExternalLinkIcon />
+                  <span>live</span>
+                </a>
+              )}
+              {hasRepo && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
+                   aria-label={`View ${project.name} source code on GitHub`} itemProp="codeRepository">
+                  {/* icon and label on one line */}
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <GitHubIcon />
+                    <span>code</span>
+                  </span>
+                </a>
+              )}
+            </nav>
+          </footer>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 // Main Server Component — queries the DB for PUBLIC items only.
 // Falls back to seed data if the DB is unreachable (graceful degradation).
 export default async function Projects() {
@@ -196,6 +346,9 @@ export default async function Projects() {
           liveUrl: p.liveUrl,
           githubUrl: p.githubUrl,
           tech: p.tech,
+          tier: p.tier,
+          status: p.status,
+          award: p.award,
         }));
   } catch {
     // DB unreachable — degrade to the static seed data so the page still renders.
@@ -206,6 +359,9 @@ export default async function Projects() {
       liveUrl: p.liveUrl,
       githubUrl: p.githubUrl,
       tech: p.tech,
+      tier: p.tier,
+      status: p.status,
+      award: p.award,
     }));
   }
 
@@ -326,149 +482,72 @@ export default async function Projects() {
             <span>{projectsData.length} repos</span>
           </header>
 
-          {/* Projects Grid */}
-          <div>
-            {projectsData.map((project, index) => (
-              <article
-                key={index}
-                aria-labelledby={`project-${index}-title`}
-                itemScope
-                itemType="https://schema.org/SoftwareApplication"
-              >
-                {/* Card */}
-                <div>
-                  {/* Terminal header bar */}
-                  <header>
-                    <div aria-hidden="true">
-                      <div></div>
-                      <div></div>
-                      <div></div>
-                    </div>
-                    <div>
-                      <span>
-                        {project.name.toLowerCase().replace(/\s+/g, "-")}
-                      </span>
-                    </div>
-                  </header>
+          {/* Featured */}
+          {projectsData.some((p) => p.tier === "featured") && (
+          <section aria-labelledby="featured-heading">
+            <h2 id="featured-heading">Featured</h2>
+            <div>
+              {projectsData
+                .filter((p) => p.tier === "featured")
+                .map((project, i) => (
+                  <ProjectCard key={project.name} project={project} index={i} />
+                ))}
+            </div>
+          </section>
+          )}
 
-                  {/* Project Image */}
-                  <div
-                    style={{
-                      position: "relative",
-                      width: "100%",
-                      height: "300px",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <Image
-                      src={project.imageUrl}
-                      alt={`Screenshot of ${project.name}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      style={{ objectFit: "cover" }}
-                      priority={index < 2}
-                    />
-                  </div>
+          {/* More work */}
+          {projectsData.some((p) => p.tier === "more") && (
+          <section aria-labelledby="more-heading">
+            <h2 id="more-heading">More work</h2>
+            <div>
+              {projectsData
+                .filter((p) => p.tier === "more")
+                .map((project, i) => (
+                  <ProjectCard key={project.name} project={project} index={100 + i} />
+                ))}
+            </div>
+          </section>
+          )}
 
-                  {/* Project Content */}
-                  <div>
-                    <div>
-                      <h2 id={`project-${index}-title`} itemProp="name">
-                        {project.name}
-                      </h2>
-                    </div>
-
-                    {/* Tech stack badges */}
-                    <div role="list" aria-label="Technologies used">
-                      {project.tech.map((tech, techIndex) => (
-                        <span
-                          key={techIndex}
-                          role="listitem"
-                          itemProp="programmingLanguage"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <p itemProp="description">{project.description}</p>
-
-                    {/* Terminal command */}
-                    {project.githubUrl && project.githubUrl !== "#" && (
-                    <div
-                      data-clone-cmd={`git clone ${project.githubUrl}.git`}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Copy git clone command for ${project.name}`}
-                      style={{
-                        marginTop: "12px",
-                        padding: "10px 12px",
-                        border: "1px solid rgba(var(--theme-accent-rgb), 0.25)",
-                        borderRadius: "8px",
-                        fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-                        cursor: "pointer",
-                        userSelect: "none",
-                        display: "flex",
-                        gap: "8px",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                      }}
-                    >
-                      <span style={{ color: "var(--accent)" }} aria-hidden="true">
-                        $
-                      </span>
-                      <span style={{ color: "#9ca3af" }}>git clone</span>
-                      <span style={{ color: "var(--theme-accent)", wordBreak: "break-all", flex: "1 1 auto" }}>
-                        {project.githubUrl}.git
-                      </span>
-                      <span
-                        data-copy-label
-                        style={{ color: "rgba(229,231,235,0.8)", fontSize: "12px", whiteSpace: "nowrap" }}
-                      >
-                        Click to copy
-                      </span>
-                    </div>
-                    )}
-
-                    {/* Links Section */}
-                    <footer>
-                      <nav aria-label="Project links">
-                        {project.liveUrl && project.liveUrl !== "#" && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${project.name} live demo`}
-                            itemProp="url"
-                          >
-                            <ExternalLinkIcon />
-                            <span>live</span>
+          {/* Archive — a compact table, deliberately no images */}
+          {projectsData.some((p) => p.tier === "archive") && (
+          <section aria-labelledby="archive-heading">
+            <h2 id="archive-heading">Archive</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">What it is</th>
+                  <th scope="col">Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                {projectsData
+                  .filter((p) => p.tier === "archive")
+                  .map((project) => (
+                    <tr key={project.name}>
+                      <th scope="row">{project.name}</th>
+                      <td>
+                        {project.description.length > 110
+                          ? project.description.slice(0, 110).trimEnd() + "…"
+                          : project.description}
+                      </td>
+                      <td>
+                        {project.githubUrl && project.githubUrl !== "#" ? (
+                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                            GitHub
                           </a>
+                        ) : (
+                          "Not public"
                         )}
-                        {project.githubUrl && project.githubUrl !== "#" && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View ${project.name} source code on GitHub`}
-                            itemProp="codeRepository"
-                          >
-                            <GitHubIcon />
-                            <span>code</span>
-                          </a>
-                        )}
-                      </nav>
-
-                      {/* Status indicator */}
-                      <div>
-                        <div></div>
-                      </div>
-                    </footer>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </section>
+          )}
 
           {/* Summary footer */}
           <footer>

@@ -131,7 +131,7 @@ export const EXPERIENCE: SectionEntry[] = [
 
 export const ACHIEVEMENTS: SectionEntry[] = [
   {
-    title: "First Prize — INNOVEX 2026, RRCE Bengaluru",
+    title: "Built the software for the first-prize team, INNOVEX 2026, RRCE Bengaluru",
     description:
       "Built the software for the student team that won first prize at INNOVEX 2026, RRCE Bengaluru. The robot and the prize are the team's; the web control room is mine.",
     date: "November 2026",
